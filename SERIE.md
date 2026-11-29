@@ -57,6 +57,10 @@ Regola utente (19/11 19:18): se si fa una PARTE 1, i video successivi (slot 11/1
 - Parte 2 creata 28/11 slot 19 (iniziata 18:20, pronta ~18:50): video/scivolo_parte2.mp4 – CTA "SPLASH". Gino atterra nella piscina di Mario, Mario arrabbiato ("smontalo!"), Gino sposta lo scivolo accanto alla piscina (SP=[-3.6,0,-1.0], il trampolino finisce sopra l'acqua), Mario sale in cima (anim34.js). PROGRAMMATA 28/11 alle 19:00 su TT+IG+YT (postId 1fbcba5b). YouTube 28/11: 3/3 usati.
 - Parte 3 FINALE creata 29/11 slot 11 (iniziata 10:25, pronta ~10:47): video/scivolo_parte3.mp4 – Mario scende, vola dal trampolino, SPLASH, "ANCORA!"; tutto il pomeriggio a turno; la sera "domani lo facciamo più alto"; FINE (anim35.js). PROGRAMMATA 29/11 alle 11:00 su TT+IG+YT (postId dcadb84f). YouTube 29/11: 1/3 usati. SERIE CONCLUSA.
 
+## MULINO (in corso – grafica V2.1) – "Il mulino a vento"
+- Parte 1 creata 29/11 slot 15 (iniziata 14:25, pronta ~14:50): video/mulino_parte1.mp4 – CTA "VENTO". Giorno 1 torre, giorno 2 pale, giorno 3 arriva il vento; Mario viene a vedere, il vento aumenta, le pale girano velocissime e fanno vento: Mario vola via (finisce sopra il tetto di casa sua) (scene29.html: uMill xyz + w stadio 1 torre / 2 con pale, uMillA angolo pale; anim36.js). Da pubblicare quando l'utente dice caricalo.
+- Parte 2 slot 19 (inizio 18:20), parte 3 FINALE 30/11 slot 11.
+
 ## Prossima
 NUOVO RITMO (utente 25/11 11:05): 3 VIDEO AL GIORNO, slot 11 / 15 / 19 (inizio 10:25 / 14:25 / 18:20), così YouTube (max 3/giorno con vidIQ gratis) resta in pari.
 Per recuperare: 25/11 nessun altro video dopo la Zucca; 26/11 09:05 Zucca finale su YouTube, poi solo 2 video (slot 15 e 19: NUOVA serie parte 1 e 2) pubblicati subito anche su YouTube; dal 27/11 3 video al giorno (11, 15, 19) tutti subito anche su YouTube.
@@ -78,3 +82,4 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 - 28/11 scivolo p1 (giorno, anim33, nuovo modello): avvio 14:25, render 1409s + rifatto hook, pronto ~15:05. Lezione: testare sempre i keyframe del hook dopo i movimenti di camera.
 - 28/11 scivolo p2 (giorno+piscina, anim34): avvio 18:20, render 1443s, pronto ~18:50.
 - 29/11 scivolo p3 (giorno, anim35): avvio 10:25, render 882s, pronto ~10:47.
+- 29/11 mulino p1 (giorno, anim36, nuovo modello): avvio 14:25, render 1083s, pronto ~14:50.
