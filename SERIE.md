@@ -58,7 +58,7 @@ Regola utente (19/11 19:18): se si fa una PARTE 1, i video successivi (slot 11/1
 - Parte 3 FINALE creata 29/11 slot 11 (iniziata 10:25, pronta ~10:47): video/scivolo_parte3.mp4 – Mario scende, vola dal trampolino, SPLASH, "ANCORA!"; tutto il pomeriggio a turno; la sera "domani lo facciamo più alto"; FINE (anim35.js). PROGRAMMATA 29/11 alle 11:00 su TT+IG+YT (postId dcadb84f). YouTube 29/11: 1/3 usati. SERIE CONCLUSA.
 
 ## MULINO (in corso – grafica V2.1) – "Il mulino a vento"
-- Parte 1 creata 29/11 slot 15 (iniziata 14:25, pronta ~14:50): video/mulino_parte1.mp4 – CTA "VENTO". Giorno 1 torre, giorno 2 pale, giorno 3 arriva il vento; Mario viene a vedere, il vento aumenta, le pale girano velocissime e fanno vento: Mario vola via (finisce sopra il tetto di casa sua) (scene29.html: uMill xyz + w stadio 1 torre / 2 con pale, uMillA angolo pale; anim36.js). Da pubblicare quando l'utente dice caricalo.
+- Parte 1 creata 29/11 slot 15 (iniziata 14:25, pronta ~14:50): video/mulino_parte1.mp4 – CTA "VENTO". Giorno 1 torre, giorno 2 pale, giorno 3 arriva il vento; Mario viene a vedere, il vento aumenta, le pale girano velocissime e fanno vento: Mario vola via (finisce sopra il tetto di casa sua) (scene29.html: uMill xyz + w stadio 1 torre / 2 con pale, uMillA angolo pale; anim36.js). PROGRAMMATA 29/11 alle 15:00 su TT+IG+YT (postId d302baea). YouTube 29/11: 2/3 usati.
 - Parte 2 slot 19 (inizio 18:20), parte 3 FINALE 30/11 slot 11.
 
 ## Prossima
