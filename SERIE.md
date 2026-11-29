@@ -59,11 +59,16 @@ Regola utente (19/11 19:18): se si fa una PARTE 1, i video successivi (slot 11/1
 
 ## MULINO (in corso – grafica V2.1) – "Il mulino a vento"
 - Parte 1 creata 29/11 slot 15 (iniziata 14:25, pronta ~14:50): video/mulino_parte1.mp4 – CTA "VENTO". Giorno 1 torre, giorno 2 pale, giorno 3 arriva il vento; Mario viene a vedere, il vento aumenta, le pale girano velocissime e fanno vento: Mario vola via (finisce sopra il tetto di casa sua) (scene29.html: uMill xyz + w stadio 1 torre / 2 con pale, uMillA angolo pale; anim36.js). PROGRAMMATA 29/11 alle 15:00 su TT+IG+YT (postId d302baea). YouTube 29/11: 2/3 usati.
-- Parte 2 slot 19 (inizio 18:20), parte 3 FINALE 30/11 slot 11.
+- Parte 2 (GRAFICA V3) creata 29/11 in anticipo (17:12–~17:45): video/mulino_parte2.mp4 – CTA "GIRA". Mario sul tetto, Gino non riesce ad avvicinarsi per il vento, Mario apre l'accappatoio come una vela, vola al mulino e si attacca alle pale che girano (anim37.js). Da pubblicare quando l'utente dice caricalo (slot 19).
+- Parte 3 FINALE 30/11 slot 11.
 
 ## Prossima
 NUOVO RITMO (utente 25/11 11:05): 3 VIDEO AL GIORNO, slot 11 / 15 / 19 (inizio 10:25 / 14:25 / 18:20), così YouTube (max 3/giorno con vidIQ gratis) resta in pari.
 Per recuperare: 25/11 nessun altro video dopo la Zucca; 26/11 09:05 Zucca finale su YouTube, poi solo 2 video (slot 15 e 19: NUOVA serie parte 1 e 2) pubblicati subito anche su YouTube; dal 27/11 3 video al giorno (11, 15, 19) tutti subito anche su YouTube.
+
+## GRAFICA V3 (APPROVATA 29/11 17:12 – "mi piace da ora falli così")
+Base: scene30.html (= scene29 + dettagli personaggi e ambiente). Gino: bocca, catchlight occhi, bottoni, colletto, cintura+fibbia, mani pelle, polsini. Mario: catchlight, bulloni casco, cintura accappatoio, pantofole. Casa: persiane verdi, cornici, vasi fiori, maniglia, comignolo. Erba con bump, sole più caldo, fill light, compose con tilt-shift (sfocatura alto/basso), saturazione/contrasto più alti.
+Tutti i video da mulino parte 2 in poi con scene30.html. Render ~1.9 s/frame (+20% rispetto a V2.1). Prova: prove/prova_grafica_v3.mp4.
 
 ## TEMPI DI PRODUZIONE (per anticipare l'inizio, richiesta utente 23/11)
 L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
