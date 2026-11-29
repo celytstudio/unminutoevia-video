@@ -88,3 +88,4 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 - 28/11 scivolo p2 (giorno+piscina, anim34): avvio 18:20, render 1443s, pronto ~18:50.
 - 29/11 scivolo p3 (giorno, anim35): avvio 10:25, render 882s, pronto ~10:47.
 - 29/11 mulino p1 (giorno, anim36, nuovo modello): avvio 14:25, render 1083s, pronto ~14:50.
+- 29/11 mulino p2 (GRAFICA V3, anim37): avvio 17:12, render 1167s, pronto ~17:35. V3 ~1.85 s/frame.
