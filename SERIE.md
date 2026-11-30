@@ -67,8 +67,8 @@ NUOVO RITMO (utente 25/11 11:05): 3 VIDEO AL GIORNO, slot 11 / 15 / 19 (inizio 1
 Per recuperare: 25/11 nessun altro video dopo la Zucca; 26/11 09:05 Zucca finale su YouTube, poi solo 2 video (slot 15 e 19: NUOVA serie parte 1 e 2) pubblicati subito anche su YouTube; dal 27/11 3 video al giorno (11, 15, 19) tutti subito anche su YouTube.
 
 ## FONTANA (in corso – grafica V3) – "La fontana in giardino"
-- Parte 1 creata 30/11 (iniziata 14:20, pronta ~14:52) per lo SLOT 19: video/fontana_parte1.mp4 – CTA "ACQUA". Giorno 1 vasca, giorno 2 colonna, giorno 3 pompa gigante; getto piccolo, Mario si avvicina, pompa al massimo: il getto lancia Mario in cielo (scene31.html: uFount xyz + w stadio 1 vasca/2 colonna/3 pompa, uDial lancetta; getto = uGeyser/uGeyPos; anim39.js). Da pubblicare quando l'utente dice caricalo.
-- Parte 2 01/12 slot 11 (o 30/11 19 se il finale del mulino esce alle 15… vedi messaggi), parte 3 FINALE a seguire.
+- Parte 1 creata 30/11 (iniziata 14:20, pronta ~14:52) per lo SLOT 19: video/fontana_parte1.mp4 – CTA "ACQUA". Giorno 1 vasca, giorno 2 colonna, giorno 3 pompa gigante; getto piccolo, Mario si avvicina, pompa al massimo: il getto lancia Mario in cielo (scene31.html: uFount xyz + w stadio 1 vasca/2 colonna/3 pompa, uDial lancetta; getto = uGeyser/uGeyPos; anim39.js). PROGRAMMATA 30/11 alle 19:00 su TT+IG+YT (postId 147e8406). YouTube 30/11: 3/3 usati.
+- Parte 2 01/12 slot 11, parte 3 FINALE 01/12 slot 15.
 
 ## GRAFICA V3 (APPROVATA 29/11 17:12 – "mi piace da ora falli così")
 Base: scene30.html (= scene29 + dettagli personaggi e ambiente). Gino: bocca, catchlight occhi, bottoni, colletto, cintura+fibbia, mani pelle, polsini. Mario: catchlight, bulloni casco, cintura accappatoio, pantofole. Casa: persiane verdi, cornici, vasi fiori, maniglia, comignolo. Erba con bump, sole più caldo, fill light, compose con tilt-shift (sfocatura alto/basso), saturazione/contrasto più alti.
