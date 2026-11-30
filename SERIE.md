@@ -60,7 +60,7 @@ Regola utente (19/11 19:18): se si fa una PARTE 1, i video successivi (slot 11/1
 ## MULINO (in corso – grafica V2.1) – "Il mulino a vento"
 - Parte 1 creata 29/11 slot 15 (iniziata 14:25, pronta ~14:50): video/mulino_parte1.mp4 – CTA "VENTO". Giorno 1 torre, giorno 2 pale, giorno 3 arriva il vento; Mario viene a vedere, il vento aumenta, le pale girano velocissime e fanno vento: Mario vola via (finisce sopra il tetto di casa sua) (scene29.html: uMill xyz + w stadio 1 torre / 2 con pale, uMillA angolo pale; anim36.js). PROGRAMMATA 29/11 alle 15:00 su TT+IG+YT (postId d302baea). YouTube 29/11: 2/3 usati.
 - Parte 2 (GRAFICA V3) creata 29/11 in anticipo (17:12–~17:45): video/mulino_parte2.mp4 – CTA "GIRA". Mario sul tetto, Gino non riesce ad avvicinarsi per il vento, Mario apre l'accappatoio come una vela, vola al mulino e si attacca alle pale che girano (anim37.js). Da pubblicare quando l'utente dice caricalo (slot 19).
-- Parte 3 FINALE 30/11 slot 11.
+- Parte 3 FINALE (V3) creata 30/11 slot 11 (iniziata 10:20, pronta ~10:47): video/mulino_parte3.mp4 – Mario gira sulle pale, il vento si calma, scende tutto girato (@_@), il giorno dopo chiede di rifarlo, stavolta sulle pale ci va Gino; FINE (anim38.js). Da pubblicare dopo la parte 2 quando l'utente dice caricalo. SERIE CONCLUSA.
 
 ## Prossima
 NUOVO RITMO (utente 25/11 11:05): 3 VIDEO AL GIORNO, slot 11 / 15 / 19 (inizio 10:25 / 14:25 / 18:20), così YouTube (max 3/giorno con vidIQ gratis) resta in pari.
@@ -89,3 +89,4 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 - 29/11 scivolo p3 (giorno, anim35): avvio 10:25, render 882s, pronto ~10:47.
 - 29/11 mulino p1 (giorno, anim36, nuovo modello): avvio 14:25, render 1083s, pronto ~14:50.
 - 29/11 mulino p2 (GRAFICA V3, anim37): avvio 17:12, render 1167s, pronto ~17:35. V3 ~1.85 s/frame.
+- 30/11 mulino p3 (V3, anim38): avvio 10:20, render 1283s (2.5 s/frame), pronto ~10:47.
