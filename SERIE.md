@@ -66,7 +66,11 @@ Regola utente (19/11 19:18): se si fa una PARTE 1, i video successivi (slot 11/1
 NUOVO RITMO (utente 25/11 11:05): 3 VIDEO AL GIORNO, slot 11 / 15 / 19 (inizio 10:25 / 14:25 / 18:20), così YouTube (max 3/giorno con vidIQ gratis) resta in pari.
 Per recuperare: 25/11 nessun altro video dopo la Zucca; 26/11 09:05 Zucca finale su YouTube, poi solo 2 video (slot 15 e 19: NUOVA serie parte 1 e 2) pubblicati subito anche su YouTube; dal 27/11 3 video al giorno (11, 15, 19) tutti subito anche su YouTube.
 
-## FONTANA (in corso – grafica V3) – "La fontana in giardino"
+## ALTALENA (in corso – grafica V3) – "L'altalena gigante"
+- Parte 1 creata 01/12 slot 19 (iniziata 18:15, pronta ~18:47): video/altalena_parte1.mp4 – CTA "ALTALENA". Giorno 1 pali, giorno 2 corde e sedile, giorno 3 la prova Gino; arriva Mario, Gino lo spinge sempre più forte, Mario fa il giro completo e resta fermo in cima, sopra la trave (scene32.html: uSwing xyz + w stadio 1 pali/2 completa, uSwingA angolo; sedile = (x, 3-2.42cos a, -2.42 sin a); anim42.js). Da pubblicare quando l'utente dice caricalo.
+- Parte 2 02/12 slot 11, parte 3 FINALE 02/12 slot 15.
+
+## FONTANA (conclusa – grafica V3) – "La fontana in giardino"
 - Parte 1 creata 30/11 (iniziata 14:20, pronta ~14:52) per lo SLOT 19: video/fontana_parte1.mp4 – CTA "ACQUA". Giorno 1 vasca, giorno 2 colonna, giorno 3 pompa gigante; getto piccolo, Mario si avvicina, pompa al massimo: il getto lancia Mario in cielo (scene31.html: uFount xyz + w stadio 1 vasca/2 colonna/3 pompa, uDial lancetta; getto = uGeyser/uGeyPos; anim39.js). PROGRAMMATA 30/11 alle 19:00 su TT+IG+YT (postId 147e8406). YouTube 30/11: 3/3 usati.
 - Parte 1 USCITA 30/11 19:00 (TT 7714026801420422439, IG DgYAT1XS-jU, YT dOKztPV_WHs).
 - Parte 2 creata 01/12 (partita in ritardo alle 11:00, pronta ~11:28): video/fontana_parte2.mp4 – CTA "TUBO". Manopola rotta (CRACK), Gino tappa il tubo, il getto si abbassa e Mario cade nella vasca (SPLASH), la pressione cresce, il tubo scoppia (BOOM) e ora sul getto c'è Gino (anim40.js). PUBBLICATA 01/12 13:43 su TT+IG+YT (postId cf3693ae). YouTube 01/12: 1/3 usati.
@@ -99,3 +103,4 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 - 30/11 fontana p1 (V3, anim39, nuovo modello): avvio 14:20, render 1540s (2.2 s/frame), pronto ~14:52.
 - 01/12 fontana p2 (V3, anim40): avvio 11:00 (in ritardo), render 1436s, pronto ~11:28.
 - 01/12 fontana p3 (V3, anim41): avvio 14:20, render 1328s, pronto ~14:45.
+- 01/12 altalena p1 (V3, anim42, nuovo modello): avvio 18:15, render 1566s, pronto ~18:47.
