@@ -68,7 +68,9 @@ Per recuperare: 25/11 nessun altro video dopo la Zucca; 26/11 09:05 Zucca finale
 
 ## FONTANA (in corso – grafica V3) – "La fontana in giardino"
 - Parte 1 creata 30/11 (iniziata 14:20, pronta ~14:52) per lo SLOT 19: video/fontana_parte1.mp4 – CTA "ACQUA". Giorno 1 vasca, giorno 2 colonna, giorno 3 pompa gigante; getto piccolo, Mario si avvicina, pompa al massimo: il getto lancia Mario in cielo (scene31.html: uFount xyz + w stadio 1 vasca/2 colonna/3 pompa, uDial lancetta; getto = uGeyser/uGeyPos; anim39.js). PROGRAMMATA 30/11 alle 19:00 su TT+IG+YT (postId 147e8406). YouTube 30/11: 3/3 usati.
-- Parte 2 01/12 slot 11, parte 3 FINALE 01/12 slot 15.
+- Parte 1 USCITA 30/11 19:00 (TT 7714026801420422439, IG DgYAT1XS-jU, YT dOKztPV_WHs).
+- Parte 2 creata 01/12 (partita in ritardo alle 11:00, pronta ~11:28): video/fontana_parte2.mp4 – CTA "TUBO". Manopola rotta (CRACK), Gino tappa il tubo, il getto si abbassa e Mario cade nella vasca (SPLASH), la pressione cresce, il tubo scoppia (BOOM) e ora sul getto c'è Gino (anim40.js). Da pubblicare quando l'utente dice caricalo.
+- Parte 3 FINALE 01/12 slot 15.
 
 ## GRAFICA V3 (APPROVATA 29/11 17:12 – "mi piace da ora falli così")
 Base: scene30.html (= scene29 + dettagli personaggi e ambiente). Gino: bocca, catchlight occhi, bottoni, colletto, cintura+fibbia, mani pelle, polsini. Mario: catchlight, bulloni casco, cintura accappatoio, pantofole. Casa: persiane verdi, cornici, vasi fiori, maniglia, comignolo. Erba con bump, sole più caldo, fill light, compose con tilt-shift (sfocatura alto/basso), saturazione/contrasto più alti.
@@ -95,3 +97,4 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 - 29/11 mulino p2 (GRAFICA V3, anim37): avvio 17:12, render 1167s, pronto ~17:35. V3 ~1.85 s/frame.
 - 30/11 mulino p3 (V3, anim38): avvio 10:20, render 1283s (2.5 s/frame), pronto ~10:47.
 - 30/11 fontana p1 (V3, anim39, nuovo modello): avvio 14:20, render 1540s (2.2 s/frame), pronto ~14:52.
+- 01/12 fontana p2 (V3, anim40): avvio 11:00 (in ritardo), render 1436s, pronto ~11:28.
