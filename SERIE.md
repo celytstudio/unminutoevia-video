@@ -67,7 +67,7 @@ NUOVO RITMO (utente 25/11 11:05): 3 VIDEO AL GIORNO, slot 11 / 15 / 19 (inizio 1
 Per recuperare: 25/11 nessun altro video dopo la Zucca; 26/11 09:05 Zucca finale su YouTube, poi solo 2 video (slot 15 e 19: NUOVA serie parte 1 e 2) pubblicati subito anche su YouTube; dal 27/11 3 video al giorno (11, 15, 19) tutti subito anche su YouTube.
 
 ## ALTALENA (in corso – grafica V3) – "L'altalena gigante"
-- Parte 1 creata 01/12 slot 19 (iniziata 18:15, pronta ~18:47): video/altalena_parte1.mp4 – CTA "ALTALENA". Giorno 1 pali, giorno 2 corde e sedile, giorno 3 la prova Gino; arriva Mario, Gino lo spinge sempre più forte, Mario fa il giro completo e resta fermo in cima, sopra la trave (scene32.html: uSwing xyz + w stadio 1 pali/2 completa, uSwingA angolo; sedile = (x, 3-2.42cos a, -2.42 sin a); anim42.js). Da pubblicare quando l'utente dice caricalo.
+- Parte 1 creata 01/12 slot 19 (iniziata 18:15, pronta ~18:47): video/altalena_parte1.mp4 – CTA "ALTALENA". Giorno 1 pali, giorno 2 corde e sedile, giorno 3 la prova Gino; arriva Mario, Gino lo spinge sempre più forte, Mario fa il giro completo e resta fermo in cima, sopra la trave (scene32.html: uSwing xyz + w stadio 1 pali/2 completa, uSwingA angolo; sedile = (x, 3-2.42cos a, -2.42 sin a); anim42.js). PROGRAMMATA 01/12 alle 19:00 su TT+IG+YT (postId 76c2b814). YouTube 01/12: 3/3 usati.
 - Parte 2 02/12 slot 11, parte 3 FINALE 02/12 slot 15.
 
 ## FONTANA (conclusa – grafica V3) – "La fontana in giardino"
