@@ -69,7 +69,7 @@ Per recuperare: 25/11 nessun altro video dopo la Zucca; 26/11 09:05 Zucca finale
 ## FONTANA (in corso – grafica V3) – "La fontana in giardino"
 - Parte 1 creata 30/11 (iniziata 14:20, pronta ~14:52) per lo SLOT 19: video/fontana_parte1.mp4 – CTA "ACQUA". Giorno 1 vasca, giorno 2 colonna, giorno 3 pompa gigante; getto piccolo, Mario si avvicina, pompa al massimo: il getto lancia Mario in cielo (scene31.html: uFount xyz + w stadio 1 vasca/2 colonna/3 pompa, uDial lancetta; getto = uGeyser/uGeyPos; anim39.js). PROGRAMMATA 30/11 alle 19:00 su TT+IG+YT (postId 147e8406). YouTube 30/11: 3/3 usati.
 - Parte 1 USCITA 30/11 19:00 (TT 7714026801420422439, IG DgYAT1XS-jU, YT dOKztPV_WHs).
-- Parte 2 creata 01/12 (partita in ritardo alle 11:00, pronta ~11:28): video/fontana_parte2.mp4 – CTA "TUBO". Manopola rotta (CRACK), Gino tappa il tubo, il getto si abbassa e Mario cade nella vasca (SPLASH), la pressione cresce, il tubo scoppia (BOOM) e ora sul getto c'è Gino (anim40.js). Da pubblicare quando l'utente dice caricalo.
+- Parte 2 creata 01/12 (partita in ritardo alle 11:00, pronta ~11:28): video/fontana_parte2.mp4 – CTA "TUBO". Manopola rotta (CRACK), Gino tappa il tubo, il getto si abbassa e Mario cade nella vasca (SPLASH), la pressione cresce, il tubo scoppia (BOOM) e ora sul getto c'è Gino (anim40.js). PUBBLICATA 01/12 13:43 su TT+IG+YT (postId cf3693ae). YouTube 01/12: 1/3 usati.
 - Parte 3 FINALE 01/12 slot 15.
 
 ## GRAFICA V3 (APPROVATA 29/11 17:12 – "mi piace da ora falli così")
