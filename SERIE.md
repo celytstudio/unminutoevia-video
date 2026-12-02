@@ -70,7 +70,7 @@ Per recuperare: 25/11 nessun altro video dopo la Zucca; 26/11 09:05 Zucca finale
 - Parte 1 creata 01/12 slot 19 (iniziata 18:15, pronta ~18:47): video/altalena_parte1.mp4 – CTA "ALTALENA". Giorno 1 pali, giorno 2 corde e sedile, giorno 3 la prova Gino; arriva Mario, Gino lo spinge sempre più forte, Mario fa il giro completo e resta fermo in cima, sopra la trave (scene32.html: uSwing xyz + w stadio 1 pali/2 completa, uSwingA angolo; sedile = (x, 3-2.42cos a, -2.42 sin a); anim42.js). PROGRAMMATA 01/12 alle 19:00 su TT+IG+YT (postId 76c2b814). YouTube 01/12: 3/3 usati.
 - Parte 1 USCITA 01/12 19:00 (TT 7714397918421257505, IG DgalNIZhBpl, YT HVJByQ3_spg).
 - Parte 2 creata 02/12 slot 11 (iniziata 10:20, pronta ~10:43): video/altalena_parte2.mp4 – CTA "STOP". Mario bloccato in cima, Gino salta (troppo alto), scuote i pali, l'altalena riparte e Mario fa giri su giri: gira come una ruota (anim43.js). PUBBLICATA 02/12 11:00 su TT+IG+YT (postId b8aa9039). YouTube 02/12: 1/3 usati.
-- Parte 3 FINALE 02/12 slot 15.
+- Parte 3 FINALE creata 02/12 slot 15 (iniziata 14:20, pronta ~14:48): video/altalena_parte3.mp4 – l'altalena gira con Mario, Gino la afferra (PRESO!), Mario scende stordito (@_@), dice DI NUOVO!, stavolta sale Gino e Mario spinge fortissimo (WOOOW); FINE (anim44.js). Da pubblicare quando l'utente dice caricalo. SERIE CONCLUSA.
 
 ## FONTANA (conclusa – grafica V3) – "La fontana in giardino"
 - Parte 1 creata 30/11 (iniziata 14:20, pronta ~14:52) per lo SLOT 19: video/fontana_parte1.mp4 – CTA "ACQUA". Giorno 1 vasca, giorno 2 colonna, giorno 3 pompa gigante; getto piccolo, Mario si avvicina, pompa al massimo: il getto lancia Mario in cielo (scene31.html: uFount xyz + w stadio 1 vasca/2 colonna/3 pompa, uDial lancetta; getto = uGeyser/uGeyPos; anim39.js). PROGRAMMATA 30/11 alle 19:00 su TT+IG+YT (postId 147e8406). YouTube 30/11: 3/3 usati.
@@ -107,3 +107,4 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 - 01/12 fontana p3 (V3, anim41): avvio 14:20, render 1328s, pronto ~14:45.
 - 01/12 altalena p1 (V3, anim42, nuovo modello): avvio 18:15, render 1566s, pronto ~18:47.
 - 02/12 altalena p2 (V3, anim43): avvio 10:20, render 1181s, pronto ~10:43.
+- 02/12 altalena p3 (V3, anim44): avvio 14:20, render 1473s, pronto ~14:48.
