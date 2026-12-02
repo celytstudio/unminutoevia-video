@@ -69,7 +69,7 @@ Per recuperare: 25/11 nessun altro video dopo la Zucca; 26/11 09:05 Zucca finale
 ## ALTALENA (in corso – grafica V3) – "L'altalena gigante"
 - Parte 1 creata 01/12 slot 19 (iniziata 18:15, pronta ~18:47): video/altalena_parte1.mp4 – CTA "ALTALENA". Giorno 1 pali, giorno 2 corde e sedile, giorno 3 la prova Gino; arriva Mario, Gino lo spinge sempre più forte, Mario fa il giro completo e resta fermo in cima, sopra la trave (scene32.html: uSwing xyz + w stadio 1 pali/2 completa, uSwingA angolo; sedile = (x, 3-2.42cos a, -2.42 sin a); anim42.js). PROGRAMMATA 01/12 alle 19:00 su TT+IG+YT (postId 76c2b814). YouTube 01/12: 3/3 usati.
 - Parte 1 USCITA 01/12 19:00 (TT 7714397918421257505, IG DgalNIZhBpl, YT HVJByQ3_spg).
-- Parte 2 creata 02/12 slot 11 (iniziata 10:20, pronta ~10:43): video/altalena_parte2.mp4 – CTA "STOP". Mario bloccato in cima, Gino salta (troppo alto), scuote i pali, l'altalena riparte e Mario fa giri su giri: gira come una ruota (anim43.js). Da pubblicare quando l'utente dice caricalo.
+- Parte 2 creata 02/12 slot 11 (iniziata 10:20, pronta ~10:43): video/altalena_parte2.mp4 – CTA "STOP". Mario bloccato in cima, Gino salta (troppo alto), scuote i pali, l'altalena riparte e Mario fa giri su giri: gira come una ruota (anim43.js). PUBBLICATA 02/12 11:00 su TT+IG+YT (postId b8aa9039). YouTube 02/12: 1/3 usati.
 - Parte 3 FINALE 02/12 slot 15.
 
 ## FONTANA (conclusa – grafica V3) – "La fontana in giardino"
