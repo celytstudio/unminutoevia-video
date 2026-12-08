@@ -6,6 +6,10 @@ Regola utente (19/11 19:18): se si fa una PARTE 1, i video successivi (slot 11/1
 - Grafica V3 (scene38.html, giardino/case/personaggi invariati) + animazioni fluide: FPS=30 (non 24), gesti con onde sinusoidali (niente valori a scatti tipo lt%0.4<0.2?a:b), respiro/oscillazione da fermi (uChar.y ±0.015, uBob ±0.03, Mario y ±0.025), camera con smootherstep + leggera deriva. Riferimento: src/anim61.js, video/prove/prova_animazioni_fluide.mp4. Mux con -r 30.
 - Scartata: prova V4 'meno cartonata' (scene39.html) – l'utente ha preferito tenere la grafica di prima.
 
+## STILE NEON – lezioni di vita (prova, 08/12)
+- Grafica neon (src/neon/neon1.html + neon1.js, canvas 2D 30fps, render ~1 min): sfondo blu notte, omino luminoso "TU", riquadri neon, testo bianco + corsivo azzurro. Voce: xai "cosmo" (constraints tts xai, gratis). Musica: pad sintetico leggero.
+- Lezione 1 "Il tempo" (video/neon/neon_lezione1_cosmo.mp4): PROGRAMMATA 08/12 11:00 su TT/IG/YT (postId 74182617) – occupa lo SLOT DELLE 11 del 08/12 (non fare Gino/Mario alle 11 oggi). L'utente: 'caricalo alle 11 questo e vediamo come va'.
+
 ## Serie in corso
 - PISTA DI GHIACCIO (V3, scene38.html + anim57.js): parte 1 creata 06/12 per slot 19 (anticipata: iniziata 17:32, pronta 17:47): video/ghiaccio_parte1.mp4 – Gino riempie il giardino d'acqua, di notte gela, la pista è pronta, Mario arriva coi pattini (GUARDA COME SONO BRAVO), fa una piroetta e parte dritto verso la siepe; CTA "GHIACCIO". USCITA 07/12 11:00 (TT 7716500015073463591, IG DgpKrzMBglZ, YT BrO37vMAxr4; postId f3276792).
   - Parte 2 creata 07/12 slot 15 (iniziata 14:20, pronta 14:33, anim58.js): video/ghiaccio_parte2.mp4 – Mario esce dalla siepe pieno di foglie (PFUI), vuole riprovare tenendo Gino per mano, ma anche Gino non sa pattinare (UH-OH) e girano in tondo sempre più veloci; CTA "PATTINI". USCITA 07/12 15:00 (TT 7716562555065371943, IG DgpmcO_hlmP, YT kiZrv2rXPTE; postId d99b298b). 
