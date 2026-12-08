@@ -8,7 +8,7 @@ Regola utente (19/11 19:18): se si fa una PARTE 1, i video successivi (slot 11/1
 
 ## STILE NEON – lezioni di vita (prova, 08/12)
 - Grafica neon (src/neon/neon1.html + neon1.js, canvas 2D 30fps, render ~1 min): sfondo blu notte, omino luminoso "TU", riquadri neon, testo bianco + corsivo azzurro. Voce: xai "cosmo" (constraints tts xai, gratis). Musica: pad sintetico leggero.
-- Lezione 1 "Il tempo" (video/neon/neon_lezione1_cosmo.mp4): PROGRAMMATA 08/12 11:00 su TT/IG/YT (postId 74182617) – occupa lo SLOT DELLE 11 del 08/12 (non fare Gino/Mario alle 11 oggi). L'utente: 'caricalo alle 11 questo e vediamo come va'.
+- Lezione 1 "Il tempo" (video/neon/neon_lezione1_cosmo.mp4): USCITA 08/12 11:00 (TT 7716871078982765863, IG Dgrv2_ktCm0, YT VFjvCMfhTu8; postId 74182617) – occupa lo SLOT DELLE 11 del 08/12 (non fare Gino/Mario alle 11 oggi). L'utente: 'caricalo alle 11 questo e vediamo come va'.
 
 ## Serie in corso
 - PISTA DI GHIACCIO (V3, scene38.html + anim57.js): parte 1 creata 06/12 per slot 19 (anticipata: iniziata 17:32, pronta 17:47): video/ghiaccio_parte1.mp4 – Gino riempie il giardino d'acqua, di notte gela, la pista è pronta, Mario arriva coi pattini (GUARDA COME SONO BRAVO), fa una piroetta e parte dritto verso la siepe; CTA "GHIACCIO". USCITA 07/12 11:00 (TT 7716500015073463591, IG DgpKrzMBglZ, YT BrO37vMAxr4; postId f3276792).
