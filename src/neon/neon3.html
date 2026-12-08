@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IS;src:url(file:///usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf)}
+body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'), x=c.getContext('2d');
+const W=1080,H=1920, BLUE='#4fb3ff', BLUE2='#8fd0ff';
+const cl=v=>Math.max(0,Math.min(1,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const eo=t=>1-Math.pow(1-cl(t),3);
+const back=t=>{t=cl(t);const s=1.7;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2);};
+const io=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;};
+let grainC=document.createElement('canvas'); grainC.width=270; grainC.height=480;
+function grain(){const g=grainC.getContext('2d');const id=g.createImageData(270,480);for(let i=0;i<id.data.length;i+=4){const v=Math.random()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255;}g.putImageData(id,0,0);}
+function bg(t){
+  x.fillStyle='#050913'; x.fillRect(0,0,W,H);
+  const cx=540+30*Math.sin(t*0.3), cy=760+20*Math.sin(t*0.4);
+  let g=x.createRadialGradient(cx,cy,0,cx,cy,900); g.addColorStop(0,'rgba(40,110,220,0.55)'); g.addColorStop(0.45,'rgba(20,60,140,0.25)'); g.addColorStop(1,'rgba(5,9,19,0)');
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(540,1290,0,540,1290,500); g.addColorStop(0,'rgba(60,140,255,0.18)'); g.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  // floor line
+  x.save(); x.strokeStyle='rgba(120,180,255,0.28)'; x.lineWidth=2; x.setLineDash([3,9]); x.beginPath(); x.moveTo(90,1335); x.lineTo(990,1335); x.stroke(); x.restore();
+}
+function glow(col,b){x.shadowColor=col;x.shadowBlur=b;}
+function figure(t,a,scale){
+  if(a<=0) return; x.save(); x.globalAlpha=a; const by=1335, bx=540; const br=Math.sin(t*2.2)*3;
+  x.translate(bx,by); x.scale(scale,scale); x.translate(-bx,-by);
+  glow('rgba(170,215,255,0.9)',40); x.fillStyle='#eef6ff';
+  x.beginPath(); x.arc(bx,by-170+br*0.6,34,0,7); x.fill();
+  const bw=78,bh=104,ry=by-118+br; x.beginPath(); x.roundRect(bx-bw/2,ry,bw,bh,38); x.fill();
+  x.shadowBlur=0; x.fillStyle='rgba(180,215,255,0.7)'; x.font='600 26px Inter'; x.textAlign='center'; x.fillText('TU',bx,by+38);
+  x.restore();
+}
+function icon(k,cx,cy,s){
+  x.save(); x.strokeStyle=BLUE2; x.lineWidth=3.2; x.lineJoin='round'; x.lineCap='round'; x.beginPath();
+  if(k==='play'){ x.roundRect(cx-s,cy-s*0.72,2*s,1.44*s,6); x.stroke(); x.beginPath(); x.moveTo(cx-s*0.3,cy-s*0.38); x.lineTo(cx+s*0.42,cy); x.lineTo(cx-s*0.3,cy+s*0.38); x.closePath(); x.fillStyle=BLUE2; x.fill(); }
+  if(k==='chat'){ x.roundRect(cx-s,cy-s*0.75,2*s,1.3*s,10); x.moveTo(cx-s*0.4,cy+s*0.55); x.lineTo(cx-s*0.7,cy+s*0.95); x.lineTo(cx-s*0.05,cy+s*0.55); x.stroke(); }
+  if(k==='bell'){ x.moveTo(cx-s*0.8,cy+s*0.5); x.quadraticCurveTo(cx-s*0.6,cy+s*0.3,cx-s*0.6,cy-s*0.1); x.quadraticCurveTo(cx-s*0.6,cy-s*0.85,cx,cy-s*0.85); x.quadraticCurveTo(cx+s*0.6,cy-s*0.85,cx+s*0.6,cy-s*0.1); x.quadraticCurveTo(cx+s*0.6,cy+s*0.3,cx+s*0.8,cy+s*0.5); x.closePath(); x.stroke(); x.beginPath(); x.arc(cx,cy+s*0.72,s*0.18,0,7); x.stroke(); }
+  if(k==='tv'){ x.roundRect(cx-s,cy-s*0.65,2*s,1.25*s,7); x.moveTo(cx-s*0.4,cy-s*1.05); x.lineTo(cx,cy-s*0.65); x.lineTo(cx+s*0.4,cy-s*1.05); x.stroke(); }
+  if(k==='clock'){ x.arc(cx,cy,s,0,7); x.stroke(); x.beginPath(); x.moveTo(cx,cy); x.lineTo(cx,cy-s*0.62); x.moveTo(cx,cy); x.lineTo(cx+s*0.45,cy+s*0.2); x.stroke(); }
+  if(k==='cal'){ x.roundRect(cx-s,cy-s*0.8,2*s,1.75*s,8); x.moveTo(cx-s,cy-s*0.3); x.lineTo(cx+s,cy-s*0.3); x.moveTo(cx-s*0.5,cy-s*1.05); x.lineTo(cx-s*0.5,cy-s*0.6); x.moveTo(cx+s*0.5,cy-s*1.05); x.lineTo(cx+s*0.5,cy-s*0.6); x.stroke(); }
+  if(k==='book'){ x.moveTo(cx,cy-s*0.6); x.quadraticCurveTo(cx-s*0.5,cy-s*0.85,cx-s,cy-s*0.6); x.lineTo(cx-s,cy+s*0.75); x.quadraticCurveTo(cx-s*0.5,cy+s*0.5,cx,cy+s*0.75); x.quadraticCurveTo(cx+s*0.5,cy+s*0.5,cx+s,cy+s*0.75); x.lineTo(cx+s,cy-s*0.6); x.quadraticCurveTo(cx+s*0.5,cy-s*0.85,cx,cy-s*0.6); x.lineTo(cx,cy+s*0.75); x.stroke(); }
+  if(k==='up'){ x.moveTo(cx,cy+s); x.lineTo(cx,cy-s); x.moveTo(cx-s*0.6,cy-s*0.4); x.lineTo(cx,cy-s); x.lineTo(cx+s*0.6,cy-s*0.4); x.stroke(); }
+  if(k==='down'){ x.moveTo(cx,cy-s); x.lineTo(cx,cy+s); x.moveTo(cx-s*0.6,cy+s*0.4); x.lineTo(cx,cy+s); x.lineTo(cx+s*0.6,cy+s*0.4); x.stroke(); }
+  x.restore();
+}
+function box(cx,cy,w,h,a,sc,draw){
+  if(a<=0) return; x.save(); x.globalAlpha=a; x.translate(cx,cy); x.scale(sc,sc);
+  glow('rgba(79,179,255,0.95)',26); x.fillStyle='rgba(20,60,130,0.35)'; x.strokeStyle=BLUE; x.lineWidth=3;
+  x.beginPath(); x.roundRect(-w/2,-h/2,w,h,14); x.fill(); x.stroke(); x.shadowBlur=0;
+  draw(); x.restore();
+}
+function item(t,t0,i,ic,label,val,yOff){
+  const a=eo((t-t0)/0.45); if(t<t0) return; const sc=back((t-t0)/0.5)*0.15+0.85*Math.min(1,a+0.0);
+  const y=1040-i*92+(1-a)*40+(yOff||0);
+  box(540,y,430,76,a,sc,()=>{ icon(ic,-170,0,20); x.fillStyle='#d8ecff'; x.font='600 30px Inter'; x.textAlign='left'; x.textBaseline='middle'; x.fillText(label,-130,2);
+    glow('rgba(79,179,255,1)',18); x.fillStyle=BLUE2; x.font='800 38px Inter'; x.textAlign='right'; x.fillText(val,190,2); x.shadowBlur=0; });
+}
+function caption(t,t0,t1,top,it){
+  if(t<t0-0.05||t>t1) return; const a=Math.min(eo((t-t0)/0.35),1-cl((t-(t1-0.3))/0.3)); const dy=(1-eo((t-t0)/0.5))*18;
+  x.save(); x.globalAlpha=a; x.textAlign='center'; x.textBaseline='middle';
+  x.fillStyle='#f2f6ff'; x.font='600 46px Inter'; glow('rgba(0,0,0,0.6)',10); x.fillText(top,540,330+dy);
+  if(it){ const a2=eo((t-t0-0.45)/0.45); x.globalAlpha=a*a2; glow('rgba(79,179,255,0.95)',30); x.fillStyle=BLUE2; x.font='italic 84px IS'; x.fillText(it,540,435+dy+(1-a2)*14); }
+  x.restore();
+}
+window.draw=function(t){
+  bg(t);
+  const fa=eo(t/0.6)*(1-cl((t-26.9)/0.8));
+  // chips near figure
+  if(t>2.9&&t<7.2){ const a=eo((t-2.9)/0.5)*(1-cl((t-6.7)/0.5)); const bob=6*Math.sin(t*2.5);
+    box(735,1215+bob,150,64,a,0.85+0.15*back((t-2.9)/0.6),()=>{ glow('rgba(79,179,255,1)',18); icon('book',-42,0,16); x.fillStyle='#e8f5ff'; x.font='800 30px Inter'; x.textAlign='left'; x.textBaseline='middle'; x.fillText('10',-14,2); x.font='600 20px Inter'; x.fillText('pag',24,4); });
+    const a2=eo((t-4.9)/0.5)*(1-cl((t-6.7)/0.5)); box(345,1215-bob,150,64,a2,0.85+0.15*back((t-4.9)/0.6),()=>{ glow('rgba(79,179,255,1)',18); icon('clock',-42,0,15); x.fillStyle='#e8f5ff'; x.font='800 30px Inter'; x.textAlign='left'; x.textBaseline='middle'; x.fillText('15',-14,2); x.font='600 20px Inter'; x.fillText('min',24,4); }); }
+  // stack
+  const merge=io((t-15.0)/0.9);
+  if(t<16.0){ x.save(); x.globalAlpha=1-merge;
+    item(t,3.3,0,'book','1 GIORNO','10 pag',merge*(-60));
+    item(t,7.4,1,'cal','7 GIORNI','70 pag',merge*0);
+    item(t,10.3,2,'cal','30 GIORNI','300 pag',merge*60);
+    item(t,12.9,3,'cal','1 ANNO','3.650 pag',merge*120);
+    x.restore(); }
+  // 18 books box
+  if(t>15.3&&t<18.8){ const a=eo((t-15.3)/0.5)*(1-cl((t-18.3)/0.5)); const n=Math.round(18*io((t-15.6)/1.8));
+    box(540,990,500,260,a,0.85+0.15*back((t-15.3)/0.6),()=>{ x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#bcd9ff'; x.font='600 26px Inter'; x.fillText('LIBRI DA 200 PAGINE',0,-92);
+      glow('rgba(79,179,255,1)',24); x.fillStyle='#e8f5ff'; x.font='800 76px Inter'; x.fillText('≈ '+n,0,-28); x.shadowBlur=0;
+      for(let i=0;i<18;i++){ const col=i%9,row=Math.floor(i/9); x.globalAlpha=a*(i<n?1:0.18); if(i<n) glow('rgba(79,179,255,1)',10); icon('book',-200+col*50,50+row*48,15); x.shadowBlur=0; } }); }
+  // every day: 7 day checks
+  if(t>18.4&&t<22.9){ const a=eo((t-18.4)/0.5)*(1-cl((t-22.4)/0.5));
+    box(540,1000,560,170,a,0.85+0.15*back((t-18.4)/0.6),()=>{ const D=['L','M','M','G','V','S','D']; x.textAlign='center'; x.textBaseline='middle';
+      x.fillStyle='#bcd9ff'; x.font='600 24px Inter'; x.fillText('OGNI GIORNO',0,-52);
+      for(let i=0;i<7;i++){ const cx=-219+i*73, on=t>19.6+i*0.3; x.strokeStyle=on?BLUE2:'rgba(143,208,255,0.3)'; x.lineWidth=3; if(on) glow('rgba(79,179,255,1)',16); x.beginPath(); x.arc(cx,20,26,0,7); x.stroke(); x.shadowBlur=0;
+        x.fillStyle=on?'#e8f5ff':'rgba(200,225,255,0.4)'; x.font='700 22px Inter'; x.fillText(on?'✓':D[i],cx,21); x.font='600 18px Inter'; x.fillStyle='rgba(188,217,255,0.7)'; x.fillText(D[i],cx,64); } }); }
+  // follow button
+  if(t>22.9){ const a=eo((t-22.9)/0.5)*(1-cl((t-26.9)/0.8)); const sc=0.8+0.2*back((t-22.9)/0.6); const pr=(t>24.5&&t<24.9)?0.94:1;
+    box(780,1250,250,80,a,sc*pr,()=>{ x.fillStyle='#e8f5ff'; x.font='800 36px Inter'; x.textAlign='center'; x.textBaseline='middle'; glow('rgba(79,179,255,1)',18); x.fillText(t>24.7?'✓ SEGUI':'+ SEGUI',0,2); }); }
+  figure(t,fa,1+0.06*io((t-15.3)/1.5)*(1-io((t-18.4)/1.5)));
+  caption(t,0.4,2.6,'Dici che non hai','tempo per leggere?');
+  caption(t,2.8,6.8,'Prova con 10 pagine al giorno.','Bastano 15 minuti.');
+  caption(t,7.0,9.8,'In una settimana','sono 70 pagine.');
+  caption(t,10.0,12.2,'In un mese,','300.');
+  caption(t,12.4,15.2,'In un anno,','più di 3.000 pagine.');
+  caption(t,15.4,18.2,'Cioè circa','18 libri.');
+  caption(t,18.4,22.6,'Non serve leggere tanto.','Serve leggere ogni giorno.');
+  caption(t,22.8,27.2,'Segui per una lezione','di vita ogni giorno.');
+  // grain + vignette
+  if(Math.floor(t*30)%2===0) grain(); x.save(); x.globalAlpha=0.05; x.globalCompositeOperation='overlay'; x.drawImage(grainC,0,0,W,H); x.restore();
+  const v=x.createRadialGradient(540,900,600,540,900,1300); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,0.55)'); x.fillStyle=v; x.fillRect(0,0,W,H);
+  return c.toDataURL('image/jpeg',0.92);
+};
+Promise.all([document.fonts.load('italic 84px IS'),document.fonts.load('600 46px Inter'),document.fonts.load('800 46px Inter')]).then(()=>{window.ready=true;});
+</script></body></html>
