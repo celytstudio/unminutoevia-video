@@ -6,6 +6,11 @@ Regola utente (19/11 19:18): se si fa una PARTE 1, i video successivi (slot 11/1
 - Grafica V3 (scene38.html, giardino/case/personaggi invariati) + animazioni fluide: FPS=30 (non 24), gesti con onde sinusoidali (niente valori a scatti tipo lt%0.4<0.2?a:b), respiro/oscillazione da fermi (uChar.y ±0.015, uBob ±0.03, Mario y ±0.025), camera con smootherstep + leggera deriva. Riferimento: src/anim61.js, video/prove/prova_animazioni_fluide.mp4. Mux con -r 30.
 - Scartata: prova V4 'meno cartonata' (scene39.html) – l'utente ha preferito tenere la grafica di prima.
 
+## PROVA STILE "CURIOSITÀ 3D" (08/12 18:50, su richiesta: video di cultura generale per ragazzi nello stile del video di riferimento mandato dall'utente)
+- src/curiosita/tastiera.html + tastiera.js (raymarching WebGL 720x1280 + overlay 2D 1080x1920; render ~3,5 s/frame per processo, 3-5 processi in parallelo LANCIATI CON run_in_background + wait), voce xai cosmo, 38 s.
+- Stile: scena 3D scura grigio antracite con accenti gialli, sottotitoli parola per parola in alto (parola chiave con riquadro giallo a maniglie), etichette chiare (titolo grassetto + sottotitolo), quote azzurre, cartello titolo iniziale, chiusura "Seguici" con freccia. Marchio nostro "Un Minuto e Via" (non copiare il logo del riferimento).
+- Prova 1: "A cosa servono i trattini sui tasti F e J?" → video/prove/curiosita_tastiera.mp4. In attesa del parere dell'utente (non pubblicare).
+
 ## STILE NEON – lezioni di vita (prova, 08/12)
 - Grafica neon (src/neon/neon1.html + neon1.js, canvas 2D 30fps, render ~1 min): sfondo blu notte, omino luminoso "TU", riquadri neon, testo bianco + corsivo azzurro. Voce: xai "cosmo" (constraints tts xai, gratis). Musica: pad sintetico leggero.
 - Lezione 1 "Il tempo" (video/neon/neon_lezione1_cosmo.mp4): USCITA 08/12 11:00 (TT 7716871078982765863, IG Dgrv2_ktCm0, YT VFjvCMfhTu8; postId 74182617) – occupa lo SLOT DELLE 11 del 08/12 (non fare Gino/Mario alle 11 oggi). L'utente: 'caricalo alle 11 questo e vediamo come va'.

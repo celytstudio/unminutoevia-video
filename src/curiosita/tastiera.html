@@ -1,0 +1,239 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="gl" width="720" height="1280"></canvas>
+<canvas id="out" width="1080" height="1920"></canvas>
+<script id="fs" type="x-shader">#version 300 es
+precision highp float;
+uniform vec2 uRes; uniform vec3 uCamPos; uniform vec3 uCamTgt; uniform float uFov;
+uniform sampler2D uLeg; uniform sampler2D uKey;
+uniform vec4 uLegRect; uniform float uRowsN; uniform vec4 uRow[6]; uniform float uPitch; uniform float uKW;
+uniform vec4 uCaseC; uniform vec4 uTip[10]; uniform float uTime; uniform float uGlow;
+out vec4 o;
+float sdRB(vec3 p, vec3 b, float r){ vec3 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r; }
+float sdCap(vec3 p, vec3 a, vec3 b, float r){ vec3 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.); return length(pa-ba*h)-r; }
+const float CTOP=0.3;
+vec4 keyData(int r,int c){ return texelFetch(uKey, ivec2(c,r),0); }
+// returns d, mat ; mat 1 desk, 2 case, 3 key, 4 finger, 5 bump
+vec2 U(vec2 a, vec2 b){ return a.x<b.x?a:b; }
+vec2 map(vec3 p){
+  vec2 r=vec2(p.y,1.);
+  r=U(r,vec2(sdRB(p-vec3(uCaseC.x,CTOP*0.5,uCaseC.y),vec3(uCaseC.z,CTOP*0.5,uCaseC.w),0.12),2.));
+  for(int i=0;i<6;i++){ if(float(i)>=uRowsN) break; vec4 rw=uRow[i];
+    float n=rw.z; float id=clamp(floor((p.x-rw.x)/uPitch+0.5),0.,n-1.);
+    float cx=rw.x+id*uPitch; vec4 kd=keyData(i,int(id));
+    float w=(rw.w>0.?rw.w:uKW);
+    float top=CTOP+0.36-kd.g*0.09;
+    vec3 q=p-vec3(cx,top-0.18,rw.y);
+    float tap=1.0+0.10*clamp((q.y+0.18)/0.36,0.,1.);
+    vec3 qq=vec3(q.x*tap,q.y,q.z*tap);
+    float dk=sdRB(qq,vec3(w*0.5-0.075,0.18,uKW*0.5-0.075),0.09)/tap;
+    r=U(r,vec2(dk,3.));
+    if(kd.b>0.5){ float db=sdCap(p,vec3(cx-0.15,top,rw.y+0.22),vec3(cx+0.15,top,rw.y+0.22),0.035); r=U(r,vec2(db,5.)); }
+  }
+  for(int i=0;i<10;i++){ vec4 t=uTip[i]; if(t.w<=0.) continue;
+    float df=sdCap(p,t.xyz+vec3(0,t.w,0),t.xyz+vec3(0.,t.w+0.42,1.15),t.w);
+    r=U(r,vec2(df,4.)); }
+  return r;
+}
+vec3 nor(vec3 p){ vec2 e=vec2(0.0015,0); return normalize(vec3(map(p+e.xyy).x-map(p-e.xyy).x,map(p+e.yxy).x-map(p-e.yxy).x,map(p+e.yyx).x-map(p-e.yyx).x)); }
+float shadow(vec3 ro, vec3 rd){ float res=1., t=0.03; for(int i=0;i<28;i++){ float h=map(ro+rd*t).x; res=min(res,9.*h/t); t+=clamp(h,0.02,0.4); if(res<0.01||t>12.) break; } return clamp(res,0.,1.); }
+float ao(vec3 p, vec3 n){ float s=0., w=1.; for(int i=1;i<=5;i++){ float h=0.04*float(i); s+=w*(h-map(p+n*h).x); w*=0.7; } return clamp(1.-2.2*s,0.,1.); }
+void main(){
+  vec2 uv=(gl_FragCoord.xy-0.5*uRes)/uRes.y;
+  vec3 ww=normalize(uCamTgt-uCamPos), uu=normalize(cross(ww,vec3(0,1,0))), vv=cross(uu,ww);
+  vec3 rd=normalize(uv.x*uu+uv.y*vv+uFov*ww), ro=uCamPos;
+  float t=0.; vec2 h=vec2(1e9,0.);
+  for(int i=0;i<160;i++){ h=map(ro+rd*t); if(h.x<0.0007*t+0.0004||t>60.) break; t+=h.x*0.9; }
+  vec3 bgc=mix(vec3(0.035,0.037,0.045),vec3(0.075,0.078,0.09),clamp(uv.y+0.5,0.,1.));
+  vec3 col=bgc;
+  if(t<60.){
+    vec3 p=ro+rd*t, n=nor(p); float m=h.y;
+    vec3 alb=vec3(0.04); float spec=0.2; vec3 emi=vec3(0);
+    if(m<1.5){ alb=vec3(0.022,0.023,0.026)*(0.85+0.15*sin(p.x*3.1+sin(p.z*2.3))); spec=0.08; }
+    else if(m<2.5){ alb=vec3(0.03,0.031,0.035); spec=0.35; }
+    else if(m<3.5||m>4.5){
+      // find key
+      alb=vec3(0.034,0.035,0.04); spec=0.3;
+      for(int i=0;i<6;i++){ if(float(i)>=uRowsN) break; vec4 rw=uRow[i]; if(abs(p.z-rw.y)>uKW*0.55) continue;
+        float id=clamp(floor((p.x-rw.x)/uPitch+0.5),0.,rw.z-1.); vec4 kd=keyData(i,int(id));
+        vec3 yel=vec3(1.0,0.78,0.08);
+        float topf=smoothstep(0.6,0.9,n.y);
+        alb=mix(alb,yel*0.85,kd.r*mix(0.55,1.0,topf));
+        emi+=yel*kd.r*0.10;
+        if(m>4.5){ emi+=yel*0.35*uGlow; alb=mix(vec3(0.12),yel*0.8,uGlow); }
+        if(topf>0.5){ vec2 lu=vec2((p.x-uLegRect.x)/(uLegRect.z-uLegRect.x),(p.z-uLegRect.y)/(uLegRect.w-uLegRect.y));
+          float lg=texture(uLeg,lu).a; alb=mix(alb,mix(vec3(0.62),vec3(0.03),kd.r),lg*topf); }
+      }
+    }
+    else { alb=vec3(0.42,0.41,0.40); spec=0.15; }
+    vec3 L=normalize(vec3(-0.55,1.0,0.45));
+    float dif=clamp(dot(n,L),0.,1.)*shadow(p+n*0.01,L);
+    float a=ao(p,n);
+    float sky=0.5+0.5*n.y;
+    vec3 hl=normalize(L-rd); float sp=pow(clamp(dot(n,hl),0.,1.),40.)*spec*dif;
+    float rim=pow(1.-clamp(dot(n,-rd),0.,1.),3.)*0.25;
+    col=alb*(vec3(1.0,0.96,0.9)*2.0*dif+vec3(0.55,0.62,0.75)*0.45*sky*a)+sp*vec3(1.)+rim*vec3(0.5,0.6,0.75)*a*alb*3.+emi;
+    // spotlight falloff on desk
+    col*=mix(0.55,1.0,exp(-0.012*dot(p.xz,p.xz)));
+    col=mix(col,bgc,1.-exp(-0.0009*t*t));
+  }
+  col=col/(1.+col*0.35); col=pow(col,vec3(0.4545));
+  col*=1.0-0.35*dot(uv*vec2(1.2,0.9),uv*vec2(1.2,0.9));
+  o=vec4(col,1);
+}
+</script>
+<script>
+const glc=document.getElementById('gl'); const gl=glc.getContext('webgl2',{preserveDrawingBuffer:true});
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o;}
+const prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,`#version 300 es
+in vec2 a;void main(){gl_Position=vec4(a,0,1);}`));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,document.getElementById('fs').textContent));gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw gl.getProgramInfoLog(prog); gl.useProgram(prog);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const al=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+const U={};function u(n){return U[n]||(U[n]=gl.getUniformLocation(prog,n));}
+// textures
+const legTex=gl.createTexture(), keyTex=gl.createTexture();
+function setupTex(tx,unit,filter){ gl.activeTexture(gl.TEXTURE0+unit); gl.bindTexture(gl.TEXTURE_2D,tx); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filter); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filter); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE); }
+setupTex(legTex,0,gl.LINEAR); setupTex(keyTex,1,gl.NEAREST);
+gl.uniform1i(u('uLeg'),0); gl.uniform1i(u('uKey'),1);
+// layouts
+const KB={pitch:1.0,kw:1.0,case:[0,0.1,5.75,2.95],rect:[-6,-3,6,3],
+ rows:[{x0:-4.75,z:-2,keys:'1234567890'},{x0:-4.5,z:-1,keys:'QWERTYUIOP'},{x0:-4.25,z:0,keys:'ASDFGHJKLÒ'},{x0:-3.75,z:1,keys:'ZXCVBNM'},{x0:0.1,z:2,keys:' ',w:5.8}]};
+const KP={pitch:1.3,kw:1.12,case:[0,0,2.15,2.75],rect:[-2.5,-3,2.5,3],
+ rows:[{x0:-1.3,z:-1.95,keys:'123'},{x0:-1.3,z:-0.65,keys:'456'},{x0:-1.3,z:0.65,keys:'789'},{x0:-1.3,z:1.95,keys:'*0#'}]};
+function legend(L){ const c=document.createElement('canvas'); c.width=2048; c.height=1024; const x=c.getContext('2d');
+  const [x0,z0,x1,z1]=L.rect; const sx=2048/(x1-x0), sz=1024/(z1-z0);
+  x.fillStyle='#fff'; x.textAlign='center'; x.textBaseline='middle';
+  L.rows.forEach(r=>{ [...r.keys].forEach((k,i)=>{ const cx=(r.x0+i*L.pitch-x0)*sx, cz=(r.z-z0)*sz; x.font=`600 ${Math.round(L.kw*0.36*sz)}px Inter`; x.fillText(k,cx-(L===KB?0.18*sx:0),cz-(L===KB?0.14*sz:0)); }); });
+  return c; }
+let curL=null;
+function useLayout(L){ if(curL===L) return; curL=L; const c=legend(L);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,legTex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+  gl.uniform4fv(u('uLegRect'),L.rect); gl.uniform1f(u('uRowsN'),L.rows.length); gl.uniform1f(u('uPitch'),L.pitch); gl.uniform1f(u('uKW'),L.kw);
+  const rw=new Float32Array(24); L.rows.forEach((r,i)=>{ rw.set([r.x0,r.z,[...r.keys].length,r.w||0],i*4); }); gl.uniform4fv(u('uRow[0]'),rw);
+  gl.uniform4fv(u('uCaseC'),L.case); }
+function keyPos(L,ch){ for(const r of L.rows){ const i=[...r.keys].indexOf(ch); if(i>=0) return [r.x0+i*L.pitch, 0.66, r.z]; } return null; }
+function keyRC(L,ch){ for(let ri=0;ri<L.rows.length;ri++){ const i=[...L.rows[ri].keys].indexOf(ch); if(i>=0) return [ri,i]; } return null; }
+const kdata=new Uint8Array(16*8*4);
+function render(L,cam,tgt,fov,keys,tips,glow){
+  useLayout(L); kdata.fill(0);
+  for(const [ch,v] of Object.entries(keys)){ const rc=keyRC(L,ch); if(!rc) continue; const o=(rc[0]*16+rc[1])*4; kdata[o]=Math.round(255*Math.min(1,v.h||0)); kdata[o+1]=Math.round(255*Math.min(1,v.p||0)); kdata[o+2]=v.b?255:0; }
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,keyTex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,16,8,0,gl.RGBA,gl.UNSIGNED_BYTE,kdata);
+  gl.viewport(0,0,glc.width,glc.height); gl.uniform2f(u('uRes'),glc.width,glc.height);
+  gl.uniform3fv(u('uCamPos'),cam); gl.uniform3fv(u('uCamTgt'),tgt); gl.uniform1f(u('uFov'),fov); gl.uniform1f(u('uGlow'),glow||0);
+  const tp=new Float32Array(40); tips.forEach((t,i)=>tp.set(t,i*4)); gl.uniform4fv(u('uTip[0]'),tp);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+// projection to 1080x1920 for overlays
+function project(cam,tgt,fov,P){ const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], nrm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l);}, crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const ww=nrm(sub(tgt,cam)), uu=nrm(crs(ww,[0,1,0])), vv=crs(uu,ww); const d=sub(P,cam); const z=dot(d,ww); const x=dot(d,uu)/z*fov, y=dot(d,vv)/z*fov;
+  return [540+x*1920, 960-y*1920]; }
+// ---------- timeline ----------
+const LINES=[
+ {s:0.3,d:3.2,t:"Hai mai notato quei trattini sui tasti F e J?",k:[]},
+ {s:3.8,d:4.5,t:"Non sono un difetto. Sono un piccolo rilievo, che senti con il dito.",k:['difetto.','rilievo,']},
+ {s:8.6,d:3.2,t:"Servono a trovare la posizione giusta, senza guardare.",k:['guardare.']},
+ {s:12.1,d:3.2,t:"I due indici si appoggiano su F e J.",k:['indici','J.']},
+ {s:15.6,d:7.0,t:"Le altre dita vanno da sole sui tasti accanto: A, S, D a sinistra, K, L a destra.",k:['sinistra,','destra.']},
+ {s:22.9,d:2.5,t:"Da qui, ogni dito raggiunge i suoi tasti.",k:['tasti.']},
+ {s:25.7,d:2.9,t:"Così chi scrive veloce non guarda mai la tastiera.",k:['tastiera.']},
+ {s:29.0,d:3.8,t:"E lo stesso trucco c'è sul tasto 5 dei telefoni e dei bancomat.",k:['5','bancomat.']},
+ {s:33.2,d:3.8,t:"",k:[]}];
+const T_END=38.0;
+// word timings
+LINES.forEach(L=>{ const w=L.t?L.t.split(' '):[]; const tot=w.reduce((a,x)=>a+x.length+2,0); let acc=0; L.w=w.map(x=>{ const st=L.s+0.05+(acc/tot)*L.d*0.93; acc+=x.length+2; return {x,st}; }); });
+const cl=v=>Math.max(0,Math.min(1,v)), lerp=(a,b,t)=>a+(b-a)*t, sm=x=>{x=cl(x);return x*x*x*(x*(x*6-15)+10);}, eo=t=>1-Math.pow(1-cl(t),3);
+const back=t=>{t=cl(t);const s=1.7;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2);};
+const V=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));
+const oc=document.getElementById('out').getContext('2d');
+function rr(x,y,w,h,r){ oc.beginPath(); oc.roundRect(x,y,w,h,r); }
+function hlBox(x,y,w,h,a){ oc.save(); oc.globalAlpha=a; oc.strokeStyle='#ffd21a'; oc.lineWidth=3; oc.strokeRect(x,y,w,h); oc.fillStyle='#ffd21a'; for(const [cx,cy] of [[x,y],[x+w,y],[x,y+h],[x+w,y+h]]) oc.fillRect(cx-5,cy-5,10,10); oc.restore(); }
+function captions(t){
+  let L=null; for(const l of LINES) if(l.t&&t>=l.s-0.05&&t<l.s+l.d+0.35) L=l; if(!L) return;
+  // chunk words into groups of max 3
+  const W=L.w; let ci=0; for(let i=0;i<W.length;i++) if(W[i].st<=t) ci=i;
+  const g0=Math.floor(ci/3)*3, grp=W.slice(g0,g0+3);
+  oc.save(); oc.font='700 58px Inter'; oc.textBaseline='middle';
+  const sp=oc.measureText(' ').width; const tw=grp.reduce((a,w)=>a+oc.measureText(w.x).width,0)+sp*(grp.length-1);
+  let x=540-tw/2; const y=345;
+  grp.forEach((w,i)=>{ const ww=oc.measureText(w.x).width; const vis=t>=w.st; const cur=(g0+i)===ci;
+    const a=vis?(cur?1:0.55):0.18; oc.globalAlpha=a; oc.shadowColor='rgba(0,0,0,0.7)'; oc.shadowBlur=14; oc.fillStyle='#fff'; oc.fillText(w.x,x,y); oc.shadowBlur=0;
+    if(vis&&L.k.includes(w.x)) hlBox(x-10,y-38,ww+20,76,eo((t-w.st)/0.15));
+    x+=ww+sp; });
+  oc.restore(); }
+function label(px,py,title,sub,a,sc){ if(a<=0) return; oc.save(); oc.globalAlpha=a; oc.translate(px,py); oc.scale(sc,sc);
+  oc.font='800 30px Inter'; const w1=oc.measureText(title).width; oc.font='500 23px Inter'; const w2=sub?oc.measureText(sub).width:0; const w=Math.max(w1,w2)+48, h=sub?86:58;
+  oc.shadowColor='rgba(0,0,0,0.5)'; oc.shadowBlur=20; oc.fillStyle='rgba(236,238,240,0.94)'; rr(-w/2,-h/2,w,h,10); oc.fill(); oc.shadowBlur=0; oc.strokeStyle='rgba(255,255,255,0.9)'; oc.lineWidth=2; oc.stroke();
+  oc.textAlign='center'; oc.textBaseline='middle'; oc.fillStyle='#111'; oc.font='800 30px Inter'; oc.fillText(title,0,sub?-15:1); if(sub){ oc.fillStyle='#444'; oc.font='500 23px Inter'; oc.fillText(sub,0,20); }
+  oc.restore(); }
+function bracket(x1,y1,x2,y2,a,col){ if(a<=0) return; oc.save(); oc.globalAlpha=a; oc.strokeStyle=col||'#5fd4e8'; oc.lineWidth=5; oc.lineCap='round';
+  const dx=x2-x1, dy=y2-y1, l=Math.hypot(dx,dy), nx=-dy/l*14, ny=dx/l*14; oc.beginPath(); oc.moveTo(x1,y1); oc.lineTo(x2,y2); oc.moveTo(x1-nx,y1-ny); oc.lineTo(x1+nx,y1+ny); oc.moveTo(x2-nx,y2-ny); oc.lineTo(x2+nx,y2+ny); oc.stroke(); oc.restore(); }
+function logo(x,y,s,a){ oc.save(); oc.globalAlpha=a; oc.translate(x,y); oc.scale(s,s); oc.textBaseline='middle';
+  oc.strokeStyle='#ffd21a'; oc.lineWidth=4; oc.beginPath(); oc.arc(0,0,15,0,7); oc.stroke(); oc.beginPath(); oc.moveTo(0,0); oc.lineTo(0,-9); oc.moveTo(0,0); oc.lineTo(7,3); oc.stroke(); oc.fillStyle='#ffd21a'; oc.fillRect(-4,-24,8,5);
+  oc.fillStyle='#fff'; oc.font='800 30px Inter'; oc.textAlign='left'; oc.shadowColor='rgba(0,0,0,0.6)'; oc.shadowBlur=10; oc.fillText('Un Minuto e Via',26,1); oc.restore(); }
+// ---------- per-frame state ----------
+const HOME_L=['A','S','D','F'], HOME_R=['J','K','L','Ò'];
+function tipsFor(L,list){ return list.map(([ch,dy,r])=>{ const p=keyPos(L,ch); return [p[0],0.66+dy,p[2]+0.05,r]; }); }
+window.draw=function(t){
+  let L=KB, cam, tgt, fov=2.0, keys={}, tips=[], glow=0;
+  keys['F']={b:1}; keys['J']={b:1};
+  const ov=[];
+  if(t<3.6){ const z=sm(t/3.6); cam=V([7.0,6.0,9.5],[5.2,4.6,7.8],z); tgt=[-0.5,0.2,0]; fov=1.25; }
+  else if(t<8.4){ const z=sm((t-3.6)/4.8); cam=V([-0.2,2.0,2.9],[-0.6,1.6,2.4],z); tgt=V([-1.25,0.62,0.1],[-1.25,0.64,0.15],z); fov=1.6;
+    const gl1=cl((t-5.4)/0.5); keys['F'].h=0.0; glow=gl1*(0.6+0.4*Math.sin(t*5));
+    ov.push(()=>{ const P=project(cam,tgt,fov,[-1.25,0.7,0.22]); const a=eo((t-5.4)/0.4); label(P[0],P[1]+230,'RILIEVO','si sente con il dito',a,0.85+0.15*back((t-5.4)/0.5));
+      const A=project(cam,tgt,fov,[-1.40,0.72,0.22]), B=project(cam,tgt,fov,[-1.10,0.72,0.22]); bracket(A[0],A[1]-60,B[0],B[1]-60,eo((t-5.6)/0.3)); }); }
+  else { const z=sm((t-8.4)/1.8); cam=V([-0.6,1.6,2.4],[-6.4,5.6,5.4],z); tgt=V([-1.25,0.64,0.15],[0.6,0.4,0.2],z); fov=lerp(1.6,1.15,z); }
+  if(t>=8.4&&t<29.0){
+    const fj=eo((t-9.0)/0.5); keys['F'].h=fj; keys['J'].h=fj;
+    if(t<12.1) ov.push(()=>{ for(const ch of ['F','J']){ const P=project(cam,tgt,fov,keyPos(L,ch)); label(P[0],P[1]+120,ch==='F'?'TASTO F':'TASTO J','',eo((t-10.0)/0.4),1); } });
+    // index fingers
+    const fi=sm((t-12.3)/0.9); if(t>12.1){ tips.push(...tipsFor(L,[['F',lerp(2.5,0.06,fi),0.17],['J',lerp(2.5,0.06,fi),0.17]]));
+      if(t<15.6) ov.push(()=>{ const a=eo((t-13.4)/0.4)*(1-cl((t-15.3)/0.3)); const P=project(cam,tgt,fov,keyPos(L,'F')), Q=project(cam,tgt,fov,keyPos(L,'J')); label(P[0]-30,P[1]+150,'INDICE','mano sinistra',a,1); label(Q[0]+30,Q[1]+150,'INDICE','mano destra',a,1); }); }
+    // other fingers, timed with words
+    const wt=ch=>{ const w=LINES[4].w.find(w=>w.x.replace(/[,.:]/g,'')===ch); return w?w.st:99; };
+    if(t>15.6){ const others=[['A',wt('A')],['S',wt('S')],['D',wt('D')],['K',wt('K')],['L',wt('L')],['Ò',wt('L')+0.3]];
+      for(const [ch,st] of others){ const f=sm((t-st+0.15)/0.5); tips.push(...tipsFor(L,[[ch,lerp(2.5,0.06,f),ch==='A'||ch==='Ò'?0.13:0.155]])); keys[ch]=Object.assign(keys[ch]||{},{h:eo((t-st)/0.3)}); }
+      const th=sm((t-20.6)/0.6); if(t>20.4){ const sp=keyPos(L,' '); tips.push([sp[0]-0.9,0.66+lerp(2.5,0.08,th),sp[2]-0.1,0.18],[sp[0]+0.9,0.66+lerp(2.5,0.08,th),sp[2]-0.1,0.18]); }
+      if(t>20.5&&t<22.9) ov.push(()=>{ const P=project(cam,tgt,fov,[0.25,0.66,0.0]); label(P[0],P[1]+170,'RIGA DI PARTENZA','qui si appoggiano le dita',eo((t-20.5)/0.4)*(1-cl((t-22.6)/0.3)),0.85+0.15*back((t-20.5)/0.5)); }); }
+    if(t>15.6&&t<22.9){ const z=sm((t-15.6)/7.3); cam=V([-6.4,5.6,5.4],[-6.8,6.4,4.6],z); tgt=[0.6,0.4,0.2]; fov=1.15; }
+    // reach groups
+    if(t>=22.9&&t<25.7){ const groups=[['R','T','F','G','V','B','4','5'],['Y','U','H','J','N','M','6','7'],['E','D','C','3'],['I','K','8']];
+      const gi=Math.max(0,Math.min(3,Math.floor((t-22.95)/0.7))); for(const ch of 'ASDFJKLÒ') keys[ch]=Object.assign(keys[ch]||{},{h:0.35});
+      groups[gi].forEach(ch=>{ keys[ch]=Object.assign(keys[ch]||{},{h:1}); });
+      cam=[-6.8,6.4,4.6]; tgt=[0.6,0.4,0.2]; fov=1.15; }
+    // typing
+    if(t>=25.7){ const z=sm((t-25.7)/3.3); cam=V([7.5,5.2,7.5],[6.6,4.6,6.8],z); tgt=V([-0.2,0.5,0.2],[-0.5,0.5,0.0],z); fov=1.25;
+      for(const ch of 'ASDFJKLÒ') keys[ch]=Object.assign(keys[ch]||{},{h:0.25});
+      const seq='CIAOSCRIVOVELOCE'; const k=Math.floor((t-25.9)*7.5); if(k>=0){ const ch=seq[k%seq.length]; const ph=((t-25.9)*7.5)%1; keys[ch]=Object.assign(keys[ch]||{},{p:Math.sin(Math.PI*cl(ph*1.6))}); }
+      ov.push(()=>{ const P=project(cam,tgt,fov,[0.2,0.7,1.6]); label(P[0],P[1]+60,'10 DITA','e occhi sullo schermo',eo((t-27.0)/0.4)*(1-cl((t-28.7)/0.3)),1); }); }
+  }
+  if(t>=29.0){ L=KP; keys={'5':{b:1,h:0}}; tips=[];
+    const z=sm((t-29.0)/4.2); cam=V([2.6,4.4,5.6],[1.4,3.2,4.0],z); tgt=V([0.0,0.4,0.0],[0.0,0.6,-0.4],z); fov=1.5;
+    glow=cl((t-30.6)/0.4)*(0.6+0.4*Math.sin(t*5));
+    ov.push(()=>{ const P=project(cam,tgt,fov,[0,0.7,-0.65+0.22]); label(P[0],P[1]+200,'TASTO 5','stesso rilievo, stesso trucco',eo((t-31.0)/0.4)*(1-cl((t-32.9)/0.3)),0.85+0.15*back((t-31.0)/0.5)); });
+  }
+  render(L,cam,tgt,fov,keys,tips,glow);
+  // compose
+  oc.imageSmoothingEnabled=true; oc.imageSmoothingQuality='high'; oc.drawImage(glc,0,0,1080,1920);
+  // end darkening
+  const endA=cl((t-33.0)/0.6); if(endA>0){ oc.fillStyle=`rgba(14,15,18,${0.86*endA})`; oc.fillRect(0,0,1080,1920); }
+  for(const f of ov) f();
+  // title card
+  if(t<3.7){ const a=eo((t-0.15)/0.4)*(1-cl((t-3.4)/0.3)); oc.save(); oc.globalAlpha=a; oc.textBaseline='middle'; oc.textAlign='left';
+    oc.fillStyle='#ffd21a'; oc.font='800 24px Inter'; oc.fillText('•  TASTIERA',90,250);
+    oc.fillStyle='#fff'; oc.font='800 74px Inter'; oc.shadowColor='rgba(0,0,0,0.7)'; oc.shadowBlur=16; oc.fillText('A cosa servono',90,330);
+    const s2='i trattini su F e J?'; oc.fillText(s2,100,420); oc.shadowBlur=0; const w=oc.measureText(s2).width; hlBox(86,374,w+28,92,eo((t-1.0)/0.25)); oc.restore(); }
+  else captions(t);
+  logo(780,165,0.8,1-endA);
+  // end card
+  if(endA>0){ const a=endA; oc.save(); oc.globalAlpha=a; logo(310,600,2.0,1);
+    oc.textAlign='left'; oc.textBaseline='middle'; oc.fillStyle='#fff'; oc.font='800 96px Inter'; const sc=0.8+0.2*back((t-33.4)/0.5); oc.save(); oc.translate(300,760); oc.scale(sc,sc); oc.fillText('Seguici',0,0); const w=oc.measureText('Seguici').width; oc.restore(); hlBox(286,708,w*sc+28,104,eo((t-33.6)/0.3));
+    oc.globalAlpha=a*eo((t-34.0)/0.4); oc.fillStyle='#dfe3ea'; oc.font='600 34px Inter'; oc.fillText('ogni giorno una curiosità',300,860); oc.fillText('per capire come funziona il mondo',300,904);
+    // arrow
+    const pa=cl((t-34.4)/0.8); if(pa>0){ oc.globalAlpha=a; oc.strokeStyle='#ffd21a'; oc.lineWidth=6; oc.lineCap='round'; oc.beginPath(); const N=40; for(let i=0;i<=N*pa;i++){ const s=i/N; const x=760+120*Math.sin(s*Math.PI*0.9), y=960+520*s; i?oc.lineTo(x,y):oc.moveTo(x,y);} oc.stroke();
+      if(pa>=1){ oc.beginPath(); const ex=760+120*Math.sin(Math.PI*0.9), ey=1480; oc.moveTo(ex-30,ey-30); oc.lineTo(ex,ey); oc.lineTo(ex+30,ey-34); oc.stroke(); } }
+    oc.restore(); }
+  return document.getElementById('out').toDataURL('image/jpeg',0.92);
+};
+document.fonts.load('800 40px Inter').then(()=>document.fonts.load('600 40px Inter')).then(()=>document.fonts.load('500 40px Inter')).then(()=>{window.ready=true;});
+</script></body></html>
