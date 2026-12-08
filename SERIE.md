@@ -11,6 +11,8 @@ Regola utente (19/11 19:18): se si fa una PARTE 1, i video successivi (slot 11/1
 - Stile: scena 3D scura grigio antracite con accenti gialli, sottotitoli parola per parola in alto (parola chiave con riquadro giallo a maniglie), etichette chiare (titolo grassetto + sottotitolo), quote azzurre, cartello titolo iniziale, chiusura "Seguici" con freccia. Marchio nostro "Un Minuto e Via" (non copiare il logo del riferimento).
 - Prova 1: "A cosa servono i trattini sui tasti F e J?" → video/prove/curiosita_tastiera.mp4. Grafica bocciata ("non mi piace per nulla").
 - Prova 2 (08/12 21:50): tastiera2.html – luci da studio (luce calda + controluce), alluminio scuro, tasti incavati retroilluminati, scrivania in noce, effetto macro (sfocatura sopra/sotto), bloom, grana, vignettatura; dita = anelli gialli col nome del dito; etichette con linea e puntino → video/prove/curiosita_tastiera_v2.mp4. Render ~6 s/frame con 4 processi (~29 min). In attesa del parere (non pubblicare).
+- 08/12 21:50 l'utente: "fammene un altro per capire se hai capito come farli su un altro argomento".
+- Prova 3: "Perché le lattine hanno il fondo a cupola?" (src/curiosita/lattina.html + lattina.js; lattina di marca inventata "BOLLA"; sezione con bibita e bolle, frecce gas, fondo piatto che si gonfia e traballa, arco, parete ~0,1 mm, lattine impilate) → video/prove/curiosita_lattina.mp4. Render ~8 min con 4 processi. In attesa del parere (non pubblicare).
 
 ## STILE NEON – lezioni di vita (prova, 08/12)
 - Grafica neon (src/neon/neon1.html + neon1.js, canvas 2D 30fps, render ~1 min): sfondo blu notte, omino luminoso "TU", riquadri neon, testo bianco + corsivo azzurro. Voce: xai "cosmo" (constraints tts xai, gratis). Musica: pad sintetico leggero.
