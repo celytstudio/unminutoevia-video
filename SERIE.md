@@ -11,7 +11,7 @@ L'utente (09/12 08:30): "questo mi piace, fai così questo caricalo alle 11 e po
 ### Curiosità pubblicate / pronte
 1. Lattina fondo a cupola → USCITA 09/12 11:00 (vedi sotto, Prova 4).
 2. "Perché le matite sono esagonali?" (src/curiosita/matita.html + matita.js; matita gialla esagonale vs blu rotonda, piano inclinato con libro, la rotonda rotola e cade, sezione esagonale con POLLICE/INDICE/MEDIO, spaccato con la mina "niente piombo (Pb)", foglio con tratto 2H chiaro e 2B scuro) → video/curiosita/curiosita_matita.mp4 (43,5 s). Pronta 09/12 13:52. USCITA 09/12 15:00 (TT 7717304642488519975, IG Dguv95htb87, YT cp3juW_yF0k; postId 87aea47d). YouTube 09/12: 2/3 usati.
-3. "Perché le palline da golf hanno le fossette?" (src/curiosita/golf.html + golf.js; pallina su tee, macro fossette 300-500, liscia vs con fossette con linee d'aria e scia grande/piccola, strato d'aria attaccato, traiettorie 1× vs circa 2×) → video/curiosita/curiosita_golf.mp4 (39,5 s). Pronta 09/12 18:58 per lo slot delle 19. DA PUBBLICARE (attendere 'caricalo').
+3. "Perché le palline da golf hanno le fossette?" (src/curiosita/golf.html + golf.js; pallina su tee, macro fossette 300-500, liscia vs con fossette con linee d'aria e scia grande/piccola, strato d'aria attaccato, traiettorie 1× vs circa 2×) → video/curiosita/curiosita_golf.mp4 (39,5 s). Pronta 09/12 18:58. USCITA 09/12 19:00 (TT 7717367265489931553, IG DgvLxtDOLtN, YT GguEVml-oms; postId 20e1001f). YouTube 09/12: 3/3 usati.
 
 # Serie "Un Minuto e Via" — stato
 
