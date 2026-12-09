@@ -7,6 +7,10 @@ L'utente (09/12 08:30): "questo mi piace, fai così questo caricalo alle 11 e po
 - Orari: il 2° video del giorno pronto verso le 14 (promemoria 13:30), il 3° per le 19 (promemoria 18:15), il 1° per le 11 (promemoria 10:20).
 - Limite vidIQ YouTube: 3 al giorno, si azzera alle 09:00 italiane. Un draft con YouTube non si può pubblicare prima del reset.
 
+### Curiosità pubblicate / pronte
+1. Lattina fondo a cupola → USCITA 09/12 11:00 (vedi sotto, Prova 4).
+2. "Perché le matite sono esagonali?" (src/curiosita/matita.html + matita.js; matita gialla esagonale vs blu rotonda, piano inclinato con libro, la rotonda rotola e cade, sezione esagonale con POLLICE/INDICE/MEDIO, spaccato con la mina "niente piombo (Pb)", foglio con tratto 2H chiaro e 2B scuro) → video/curiosita/curiosita_matita.mp4 (43,5 s). Pronta 09/12 13:52 per lo slot delle 15. DA PUBBLICARE (attendere 'caricalo').
+
 # Serie "Un Minuto e Via" — stato
 
 Regola utente (19/11 19:18): se si fa una PARTE 1, i video successivi (slot 11/14/17/19) continuano QUELLA serie, una parte per slot, finché la storia non finisce (di solito 3 parti: la parte 3 chiude con un finale). Solo dopo si inizia una nuova serie.
