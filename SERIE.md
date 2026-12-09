@@ -1,3 +1,12 @@
+# >>> FORMATO ATTUALE (dal 09/12 08:30): CURIOSITÀ 3D <<<
+L'utente (09/12 08:30): "questo mi piace, fai così questo caricalo alle 11 e poi da ora durante la giornata i tre video al giorno falli così, alle 14 circa fammi il secondo".
+- TUTTI i video degli slot (11/15/19) ora sono "CURIOSITÀ 3D" (cultura generale interessante per ragazzi), come video/prove/curiosita_lattina_v2.mp4. NON più neon, NON Gino/Mario.
+- Modello da copiare: src/curiosita/lattina2.html + lattina2.js (stessa infrastruttura: raymarching WebGL 864x1536, post() con effetto macro/bloom/grana/vignettatura, scrivania in noce, luci da studio, sottotitoli parola per parola in alto con parola chiave nel riquadro giallo, etichette con linea+puntino, frecce gialle, cartello titolo iniziale "• ARGOMENTO / domanda" con riquadro giallo, chiusura "Seguici" + freccia, logo "Un Minuto e Via"). Un argomento nuovo = un oggetto 3D nuovo in SDF + nuove inquadrature. Mai marchi/loghi veri (marche inventate). Fatti verificati.
+- VOCE: openai "verse" con instructions (vedi sotto, VOCE CURIOSITÀ) + ffmpeg silenceremove, asetrate=24000*1.09,aresample=24000,atempo=1.03.
+- Render: 4 processi lanciati in UN solo comando run_in_background con `& ... wait` (mai processi staccati con `( ... &)`: vengono uccisi a fine turno). ~8-10 min per 40 s.
+- Orari: il 2° video del giorno pronto verso le 14 (promemoria 13:30), il 3° per le 19 (promemoria 18:15), il 1° per le 11 (promemoria 10:20).
+- Limite vidIQ YouTube: 3 al giorno, si azzera alle 09:00 italiane. Un draft con YouTube non si può pubblicare prima del reset.
+
 # Serie "Un Minuto e Via" — stato
 
 Regola utente (19/11 19:18): se si fa una PARTE 1, i video successivi (slot 11/14/17/19) continuano QUELLA serie, una parte per slot, finché la storia non finisce (di solito 3 parti: la parte 3 chiude con un finale). Solo dopo si inizia una nuova serie.
@@ -15,7 +24,7 @@ Regola utente (19/11 19:18): se si fa una PARTE 1, i video successivi (slot 11/1
 - Prova 3: "Perché le lattine hanno il fondo a cupola?" (src/curiosita/lattina.html + lattina.js; lattina di marca inventata "BOLLA"; sezione con bibita e bolle, frecce gas, fondo piatto che si gonfia e traballa, arco, parete ~0,1 mm, lattine impilate) → video/prove/curiosita_lattina.mp4. Render ~8 min con 4 processi. In attesa del parere (non pubblicare).
 - 09/12 08:11 l'utente ha mandato un video di riferimento per la VOCE ("voglio questa voce") e ha chiesto dettagli migliori (la bibita deve riempire tutta la lattina).
 - VOCE CURIOSITÀ (scelta 09/12): openai "verse" via Speko (gratis), con instructions "Giovane ragazzo italiano che spiega curiosità su TikTok: voce chiara e un po' acuta, tono molto energico, stupito ed entusiasta, ritmo veloce, intonazione molto espressiva..." + post ffmpeg: silenceremove inizio/fine, asetrate=24000*1.09,aresample=24000,atempo=1.03 (≈ +1,5 semitoni, +12% velocità). È la più vicina tra le voci gratuite (ElevenLabs richiede ricarica $5; non clonare voci di altri creator).
-- Prova 4: lattina2.html (bibita che riempie tutto lo spazio interno seguendo cupola e collo, bollicine tonde che salgono, riflesso verso le pareti, goccioline di condensa, linguetta e rivetto sul coperchio, anelli sul coperchio) → video/prove/curiosita_lattina_v2.mp4 (40,5 s). In attesa del parere (non pubblicare).
+- Prova 4: lattina2.html (bibita che riempie tutto lo spazio interno seguendo cupola e collo, bollicine tonde che salgono, riflesso verso le pareti, goccioline di condensa, linguetta e rivetto sul coperchio, anelli sul coperchio) → video/prove/curiosita_lattina_v2.mp4 (40,5 s). APPROVATO 09/12 08:30. Programmato 09/12 11:00 (postId e3d9caf1; pubblicazione lanciata alle 09:02 dopo il reset YouTube).
 
 ## STILE NEON – lezioni di vita (prova, 08/12)
 - Grafica neon (src/neon/neon1.html + neon1.js, canvas 2D 30fps, render ~1 min): sfondo blu notte, omino luminoso "TU", riquadri neon, testo bianco + corsivo azzurro. Voce: xai "cosmo" (constraints tts xai, gratis). Musica: pad sintetico leggero.
