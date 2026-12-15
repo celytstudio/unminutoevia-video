@@ -1,3 +1,9 @@
+# !!! VOCE NUOVA DAL 15/12 (slot 15:00 in poi) !!!
+Utente 15/12 10:09: "al prossimo video cambia la voce fai tu però falla tranquilla è semplice come voce e meno robotica".
+- Speko azure, voice "it-IT-Luca:MAI-Voice-2.1", model "MAI-Voice-2.1", allowedProviders.tts ["azure"] (italiano nativo, gratis col credito Speko). Nessuna instructions.
+- ffmpeg: solo silenceremove inizio/fine, NIENTE atempo (ritmo naturale). Musica lofi 0.13 invariata.
+- ElevenLabs via Speko NON è gratis (serve ricarica 5$): non usarlo. Credito Speko al 15/12: 1,80 $ (circa 1-2 cent a video).
+
 # !!! AUTOPUBBLICAZIONE (dal 12/12 11:01) !!!
 L'utente: "trova un modo per far sì che alle 11 in autonomia tu carichi il video, alle 3 ... e alle 7 ... così che io non devo scriverti caricalo tutte le volte ... tutti i giorni mi carichi 3 video al giorno".
 - NON aspettare più "caricalo": ogni giorno send_later alle 10:00/14:00/18:00 → crea il video e PUBBLICALO da solo su TT+IG+YT con publishAt 11:00/15:00/19:00 (se è già tardi, subito). TikTok rifiutava dal 10 al 12/12, di nuovo OK dal 13/12; se rifiuta, IG+YT e avvisa.
