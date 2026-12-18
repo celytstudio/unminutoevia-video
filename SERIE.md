@@ -1,4 +1,6 @@
 # !!! VOCE NUOVA DAL 15/12 (slot 15:00 in poi) !!!
+
+> PROFILI AGGIORNATI 18/12 sera: nome visualizzato **CeL** su TikTok, Instagram e YouTube (handle invariati: @unminuto_e_via, @un_minuto_e_via, @UnMinutoeVia); nuova foto profilo giallo/nera "CeL" (brand/cel_profilo.png); bio nuove. TikTok: nickname modificabile di nuovo dal 25/12. Instagram e YouTube: nome modificabile max 2 volte ogni 14 giorni.
 Utente 15/12 10:09: "al prossimo video cambia la voce fai tu però falla tranquilla è semplice come voce e meno robotica".
 - Speko azure, voice "it-IT-Luca:MAI-Voice-2.1", model "MAI-Voice-2.1", allowedProviders.tts ["azure"] (italiano nativo, gratis col credito Speko). Nessuna instructions.
 - ffmpeg: solo silenceremove inizio/fine, NIENTE atempo (ritmo naturale). Musica lofi 0.13 invariata.
