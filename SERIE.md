@@ -1,5 +1,7 @@
 # !!! VOCE NUOVA DAL 15/12 (slot 15:00 in poi) !!!
 
+**MARCHIO CeL dal 24/12 (richiesta utente): nei video watermark "CeL" (sostituire fillText('Un Minuto e Via',26,1) con 'CeL' nel generatore, vedi gen_renne.py) e frase finale "Segui CeL, per scoprire come funziona il mondo!" = src/curiosita/cel_end.wav (in r3d: sc_cel.wav). Stile tendenze: gancio visivo da 0.5s, pop zoom a ogni pannello, whoosh.wav ai cambi.**
+
 > PROFILI AGGIORNATI 18/12 sera: nome visualizzato **CeL** su TikTok, Instagram e YouTube (handle invariati: @unminuto_e_via, @un_minuto_e_via, @UnMinutoeVia); nuova foto profilo giallo/nera "CeL" (brand/cel_profilo.png); bio nuove. TikTok: nickname modificabile di nuovo dal 25/12. Instagram e YouTube: nome modificabile max 2 volte ogni 14 giorni.
 Utente 15/12 10:09: "al prossimo video cambia la voce fai tu però falla tranquilla è semplice come voce e meno robotica".
 - Speko azure, voice "it-IT-Luca:MAI-Voice-2.1", model "MAI-Voice-2.1", allowedProviders.tts ["azure"] (italiano nativo, gratis col credito Speko). Nessuna instructions.
@@ -52,6 +54,7 @@ L'utente (09/12 08:30): "questo mi piace, fai così questo caricalo alle 11 e po
 27. "Come respirano i pesci?" (src/curiosita/pesci.html + pesci.js; voce Azure Luca + lofi) – ossigeno sciolto nell'acqua, acqua che entra dalla bocca e passa sulle branchie (vasi sanguigni sottilissimi), il sangue cattura l'O₂ e l'acqua esce dai lati, pesce polmone che respira aria e resiste mesi nel fango secco → video/curiosita/curiosita_pesci.mp4 (36,6 s). USCITA in autonomia 19/12 15:00 su TT (7721016272137276711) + IG (DhIgRJ-tY1u) + YT (npYE8U5yReM).
 28. "Il polpo ha 3 cuori!" (src/curiosita/polpo.html + polpo.js; voce Azure Luca + lofi) – polpo animato con 3 cuori (2 per le branchie, 1 per il corpo), sangue blu col rame vs rosso col ferro, 2/3 dei neuroni nei tentacoli, mimetismo che cambia colore → video/curiosita/curiosita_polpo.mp4 (37,6 s). USCITA in autonomia 19/12 19:00 su TT (7721078636161355047) + IG (DhI7-N6IGz1) + YT (f8hVeNX8j04).
 29. "Il collo della giraffa" (src/curiosita/giraffa.html + giraffa.js; voce Azure Luca + lofi) – 7 vertebre come noi ma lunghe più di 25 cm, cuore di circa 11 kg, lingua di quasi mezzo metro, dorme meno di un'ora al giorno a pisolini. Autopubblicazione 23/12 ore 18:00.
+30. "Le renne di Babbo Natale" (src/curiosita/renne.html + renne.js; voce Azure Luca + lofi + whoosh; PRIMO VIDEO CON MARCHIO CeL) – occhi dorati d'estate e blu d'inverno, vista ultravioletta per trovare i licheni, naso pieno di vasi sanguigni, a Natale i maschi hanno perso le corna quindi le renne di Babbo Natale sono femmine. Stile aggiornato sulle tendenze (gancio visivo dal primo secondo, zoom a ogni cambio, effetti whoosh). Autopubblicazione 25/12 ore 11:00.
 
 # Serie "Un Minuto e Via" — stato
 
