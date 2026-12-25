@@ -55,7 +55,7 @@ vec2 charL(int i, vec3 q){
   if(dlim<d){ d=dlim; part=3.; }
   return vec2(d,part);
 }
-float basket(vec3 p){ if(uB.w<=0.) return 1e3; vec3 q=p-uB.xyz; float R=uB.w; float h=R*0.55; float cyl=max(abs(length(q.xz)-R)-0.06*R, abs(q.y-h*0.5)-h*0.5); float bot=max(length(q.xz)-R, abs(q.y-0.03)-0.03); return min(cyl,bot); }
+float basket(vec3 p){ if(uB.w<=0.) return 1e3; vec3 q=p-uB.xyz; float R=uB.w; float h=R*0.28; float cyl=max(abs(length(q.xz)-R)-0.06*R, abs(q.y-h*0.5)-h*0.5); float bot=max(length(q.xz)-R, abs(q.y-0.03)-0.03); return min(cyl,bot); }
 float tree(vec3 p){ if(uT.w<=0.) return 1e3; vec3 q=(p-uT.xyz)/uT.w; float d=sdCone(q-vec3(0,1.9,0),0.9,1.2); d=min(d,sdCone(q-vec3(0,2.7,0),0.75,0.95)); d=min(d,sdCone(q-vec3(0,3.4,0),0.6,0.7)); d=min(d,sdCap(q,vec3(0,0,0),vec3(0,1.,0),0.18)); return d*uT.w; }
 // scene: returns (d, id) id: 0 table,1 wall,2 basket,3 tree,4 gold, 10+i*10+part chars
 vec2 map(vec3 p){
