@@ -169,10 +169,10 @@ function captions(t){
   let L=null; for(const l of LINES) if(l.t&&t>=l.s-0.05&&t<l.s+l.d+0.25) L=l; if(!L) return;
   const W=L.w; let ci=0; for(let i=0;i<W.length;i++) if(W[i].st<=t) ci=i;
   const g0=Math.floor(ci/3)*3, grp=W.slice(g0,g0+3);
-  oc.save(); oc.font='900 76px Inter'; const sp=oc.measureText(' ').width; const tw=grp.reduce((a,w)=>a+oc.measureText(w.x.toUpperCase()).width,0)+sp*(grp.length-1); oc.restore();
+  let FS=76; oc.save(); oc.font='900 76px Inter'; let sp=oc.measureText(' ').width; let tw=grp.reduce((a,w)=>a+oc.measureText(w.x.toUpperCase()).width,0)+sp*(grp.length-1); oc.restore(); if(tw>960){ const f=960/tw; FS=76*f; tw*=f; sp*=f; }
   let x=540-tw/2; const y=1330; const pop=1+0.12*(1-eo((t-W[ci].st)/0.12));
-  grp.forEach((w,i)=>{ const s=w.x.toUpperCase(); oc.save(); oc.font='900 76px Inter'; const ww=oc.measureText(s).width; oc.restore(); const vis=t>=w.st; const cur=(g0+i)===ci;
-    if(vis){ oc.save(); oc.translate(x+ww/2,y); if(cur) oc.scale(pop,pop); txtS(s,0,0,76,cur?'#FFD21A':'#FFFFFF','#000'); oc.restore(); }
+  grp.forEach((w,i)=>{ const s=w.x.toUpperCase(); oc.save(); oc.font='900 '+FS+'px Inter'; const ww=oc.measureText(s).width; oc.restore(); const vis=t>=w.st; const cur=(g0+i)===ci;
+    if(vis){ oc.save(); oc.translate(x+ww/2,y); if(cur) oc.scale(pop,pop); txtS(s,0,0,FS,cur?'#FFD21A':'#FFFFFF','#000'); oc.restore(); }
     x+=ww+sp; });
 }
 function logo(){ oc.save(); oc.globalAlpha=0.9; txtS('CeL',1010,80,46,'#FFD21A','#000','right'); oc.restore(); }
