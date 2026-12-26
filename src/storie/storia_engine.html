@@ -17,6 +17,9 @@ uniform float uTL;    // tree lights
 uniform vec4 uB;      // basket pos, radius (0 = none)
 uniform float uNight; // 0 day/warm, 1 night
 uniform vec3 uWall;   // wall tint
+uniform float uSnow;  // 1 = snowy ground + sky
+bool isLem(float k){ return k>0.5&&k<1.5; } bool isTall(float k){ return (k>0.5&&k<1.5)||(k>4.5&&k<5.5); }
+vec3 eyeC(float k){ return (k>0.5&&k<1.5)?vec3(0.3,0.3,0.68):(k>4.5&&k<5.5)?vec3(0.27,0.42,0.66):(k>3.5&&k<4.5)?vec3(0.33,0.22,0.84):vec3(0.34,0.2,0.86); }
 out vec4 o;
 float h1(float n){ return fract(sin(n)*43758.5453); }
 float h3(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }
@@ -34,22 +37,26 @@ vec2 charL(int i, vec3 q){
   if(kind<0.5) d=sdEll(q,vec3(1.,0.92,1.))+0.012*n3(q*14.);
   else if(kind<1.5){ d=sdEll(q,vec3(0.78,1.2,0.78)); d=smin(d,length(q-vec3(0,1.18,0))-0.12,0.15); d=smin(d,length(q-vec3(0,-1.18,0))-0.12,0.15); d+=0.01*n3(q*16.); }
   else if(kind<2.5){ d=length(q)-1.; d=-smin(-d,length(q-vec3(0,1.05,0))-0.28,0.25); }
+  else if(kind>3.5&&kind<4.5){ d=sdEll(q,vec3(1.,0.95,0.95)); vec3 ea=q; ea.x=abs(ea.x); ea-=vec3(0.52,0.82,0.); ea.xy=rot(-0.45)*ea.xy; d=smin(d,sdEll(ea,vec3(0.2,0.34,0.11)),0.06); d=smin(d,sdEll(q-vec3(0,-0.12,0.88),vec3(0.27,0.17,0.14)),0.08); }
+  else if(kind>4.5&&kind<5.5){ d=sdEll(q,vec3(0.85,1.15,0.8)); }
   else d=length(q)-1.;
   float part=0.;
-  float ytop=(kind>0.5&&kind<1.5)?1.25:0.9;
-  vec3 e=q; e.x=abs(e.x); float de=length(e-vec3(0.34,0.2,0.86))-0.22; if(kind>0.5&&kind<1.5) de=length(e-vec3(0.3,0.3,0.68))-0.2;
+  float ytop=isTall(kind)?1.25:0.9;
+  vec3 e=q; e.x=abs(e.x); vec3 ecc=eyeC(kind); float de=length(e-ecc)-(isTall(kind)?0.2:0.22);
   if(de<d){ d=de; part=1.; }
   // leaf / stem
   float dl=1e3;
-  if(kind<0.5||kind>1.5){ vec3 l=q-vec3(0.12,ytop+0.1,0.); l.xy=rot(0.6)*l.xy; dl=sdEll(l,vec3(0.32,0.07,0.16)); dl=min(dl,sdCap(q,vec3(0,ytop-0.05,0),vec3(0.03,ytop+0.12,0),0.045)); }
-  else dl=sdCap(q,vec3(0,1.28,0),vec3(0,1.36,0),0.05);
+  if(kind<0.5||(kind>1.5&&kind<2.5)){ vec3 l=q-vec3(0.12,ytop+0.1,0.); l.xy=rot(0.6)*l.xy; dl=sdEll(l,vec3(0.32,0.07,0.16)); dl=min(dl,sdCap(q,vec3(0,ytop-0.05,0),vec3(0.03,ytop+0.12,0),0.045)); }
+  else if(isLem(kind)) dl=sdCap(q,vec3(0,1.28,0),vec3(0,1.36,0),0.05);
+  else if(kind>4.5&&kind<5.5) dl=sdEll(q-vec3(0,0.18,0.8),vec3(0.17,0.08,0.24));
+  else if(kind>3.5&&kind<4.5) dl=sdCap(q,vec3(0.,-0.55,-0.85),vec3(0.35,0.05,-1.25),0.09);
   if(dl<d){ d=dl; part=2.; }
   // arms & legs
-  float aw=(kind>0.5&&kind<1.5)?0.78:1.0;
+  float aw=isLem(kind)?0.78:(kind>4.5&&kind<5.5)?0.85:1.0;
   float al=uX[i].z, ar=uX[i].w;
   float dlim=sdCap(q,vec3(-0.9*aw,-0.1,0.),vec3(-1.3*aw,-0.5+al*1.1,0.15+al*0.1),0.075);
   dlim=min(dlim,sdCap(q,vec3(0.9*aw,-0.1,0.),vec3(1.3*aw,-0.5+ar*1.1,0.15+ar*0.1),0.075));
-  float yb=(kind>0.5&&kind<1.5)?-1.15:-0.85;
+  float yb=isTall(kind)?-1.15:-0.85;
   dlim=min(dlim,sdCap(q,vec3(-0.28,yb,0.),vec3(-0.3,yb-0.3,0.05),0.085));
   dlim=min(dlim,sdCap(q,vec3(0.28,yb,0.),vec3(0.3,yb-0.3,0.05),0.085));
   if(dlim<d){ d=dlim; part=3.; }
@@ -75,26 +82,28 @@ vec3 charColor(int i, float part, vec3 p, vec3 n, out vec3 emis){
   vec3 q=toLocal(i,p); vec3 base=pow(uK[i].rgb,vec3(1.25)); float pale=uX[i].y; base=mix(base,vec3(0.95,0.9,0.8),pale*0.55);
   if(part<0.5){
     vec3 c=base*(0.88+0.2*n3(q*6.));
-    float kind=uK[i].w; float ey=(kind>0.5&&kind<1.5)?0.3:0.2;
+    float kind=uK[i].w; float ey=eyeC(kind).y;
+    if(kind>4.5&&kind<5.5){ if(q.z>0.15&&length(vec2(q.x*1.25,q.y+0.15))<0.72) c=vec3(0.95,0.95,0.92); }
+    if(kind>3.5&&kind<4.5){ c*=0.85+0.25*smoothstep(0.2,0.6,sin(q.x*9.+q.y*2.)); if(q.z>0.75&&q.y<0.0&&q.y>-0.28) c=mix(c,vec3(0.98,0.92,0.85),0.8); vec2 wq=vec2(abs(q.x)-0.4,q.y+0.12); if(q.z>0.5&&abs(wq.x)<0.22&&abs(wq.y-wq.x*0.25*sign(q.y+0.12+0.0001))<0.012) c=vec3(0.15); vec3 ea=q; ea.x=abs(ea.x); if(ea.y>0.75&&q.z>0.0&&abs(ea.x-0.5)<0.09) c=mix(c,vec3(1.,0.6,0.65),0.6); }
     // blush
     vec2 bx=vec2(abs(q.x)-0.55,q.y+0.02); if(q.z>0.) c=mix(c,vec3(1.,0.45,0.45),0.35*smoothstep(0.18,0.05,length(bx))*(1.-pale));
     // mouth
-    float sm=uP[i].w, mo=uP[i].z; float my=-0.22+((kind>0.5&&kind<1.5)?0.05:0.); float curve=my+sm*1.1*q.x*q.x;
+    float sm=uP[i].w, mo=uP[i].z; float my=-0.22+(isLem(kind)?0.05:(kind>4.5&&kind<5.5)?0.03:(kind>3.5&&kind<4.5)?-0.07:0.); float curve=my+sm*1.1*q.x*q.x;
     if(q.z>0.3&&abs(q.x)<0.32){ float dy=q.y-curve; float th=0.025+mo*0.16*(1.-pow(abs(q.x)/0.32,2.)); if(dy<0.02&&dy>-th-0.02){ c=mix(vec3(0.35,0.05,0.07),vec3(0.75,0.2,0.25),smoothstep(-th,-th*0.2,dy)*step(0.05,mo)); c=mix(c,vec3(0.25,0.03,0.05),step(0.06,mo)*smoothstep(-th*0.5,-th,dy)); } }
     // brows
     float br=uE[i].w; vec2 bq=vec2(abs(q.x)-0.34,q.y-(ey+0.3)); bq.y-= -br*0.5*(abs(q.x)-0.34)*sign(1.); float bl=abs(bq.y+br*0.35*bq.x); if(q.z>0.4&&abs(bq.x)<0.16&&bl<0.035) c=vec3(0.2,0.1,0.05);
     float gl=uX[i].x; if(gl>0.){ float cr=smoothstep(0.75,0.95,n3(q*5.+3.)); emis=vec3(1.,0.6,0.1)*gl*(0.1+1.2*cr); }
     return c; }
   if(part<1.5){ // eye
-    vec3 e=q; float sx=sign(e.x); vec3 ec=((uK[i].w>0.5&&uK[i].w<1.5)?vec3(0.3*sx,0.3,0.68):vec3(0.34*sx,0.2,0.86)); vec3 ne=normalize(q-ec);
+    vec3 e=q; float sx=sign(e.x); vec3 ec=eyeC(uK[i].w); ec.x*=sx; vec3 ne=normalize(q-ec);
     vec3 L=normalize(vec3(uE[i].x,uE[i].y,1.)); float d=dot(ne,L);
     vec3 c=vec3(0.97);
     if(d>0.82) c=vec3(0.35,0.2,0.08); if(d>0.9) c=vec3(0.02);
     float hl=dot(ne,normalize(vec3(-0.4,0.5,1.))); if(hl>0.96) c=vec3(1.);
     float bl=uE[i].z; if(ne.y>1.-2.*bl) c=uK[i].rgb*0.8;
     return c; }
-  if(part<2.5){ return (uK[i].w>0.5&&uK[i].w<1.5)?vec3(0.35,0.4,0.15):vec3(0.15,0.55,0.12)*(0.8+0.4*n3(q*8.)); }
-  return base*0.75;
+  if(part<2.5){ if(uK[i].w>3.5) return uK[i].w>4.5?vec3(1.,0.5,0.05):base*0.9; return (uK[i].w>0.5&&uK[i].w<1.5)?vec3(0.35,0.4,0.15):vec3(0.15,0.55,0.12)*(0.8+0.4*n3(q*8.)); }
+  if(uK[i].w>4.5) return vec3(1.,0.5,0.05); return base*0.75;
 }
 vec3 shade(vec3 ro, vec3 rd){
   float t=0.; vec2 h=vec2(0);
@@ -104,8 +113,8 @@ vec3 shade(vec3 ro, vec3 rd){
   vec3 p=ro+rd*t, n=nrm(p); float id=h.y;
   vec3 Ld=normalize(vec3(-0.5,0.8,0.6)); vec3 Lc=mix(vec3(1.0,0.85,0.7),vec3(0.55,0.6,0.95),uNight);
   vec3 alb, emis=vec3(0); float spec=0.25;
-  if(id<0.5){ float g=n3(vec3(p.x*1.5,0.,p.z*12.))*0.6+n3(p*vec3(0.5,1,30.))*0.4; alb=mix(vec3(0.45,0.26,0.13),vec3(0.62,0.38,0.2),g); spec=0.15; }
-  else if(id<1.5){ alb=uWall*(0.9+0.1*n3(p*3.)); emis=bokeh(p)*mix(0.35,0.8,uNight); spec=0.; }
+  if(id<0.5){ float g=n3(vec3(p.x*1.5,0.,p.z*12.))*0.6+n3(p*vec3(0.5,1,30.))*0.4; alb=mix(vec3(0.45,0.26,0.13),vec3(0.62,0.38,0.2),g); spec=0.15; if(uSnow>0.5){ alb=vec3(0.88,0.92,1.)*(0.9+0.1*n3(p*4.)); spec=0.3; if(h3(floor(p*60.))>0.985) emis=vec3(0.6); } }
+  else if(id<1.5){ alb=uWall*(0.9+0.1*n3(p*3.)); emis=bokeh(p)*mix(0.35,0.8,uNight)*(1.-uSnow); if(uSnow>0.5){ alb=mix(uWall,vec3(1.),smoothstep(0.,-1.2,-p.y+0.5)*0.0)+vec3(0.); emis=uWall*mix(0.9,0.25,uNight)*(0.75+0.25*smoothstep(0.,3.,p.y)); } spec=0.; }
   else if(id<2.5){ vec3 q=p-uB.xyz; float a=atan(q.z,q.x); float wv=sin(a*40.)*sin(q.y*60.); alb=mix(vec3(0.55,0.36,0.17),vec3(0.75,0.52,0.27),0.5+0.5*wv); spec=0.1; }
   else if(id<3.5){ vec3 q=(p-uT.xyz)/uT.w; alb=vec3(0.06,0.3,0.12)*(0.6+0.6*n3(q*9.)); if(length(q.xz)<0.25&&q.y<1.1) alb=vec3(0.35,0.2,0.1);
     vec3 cell=floor(q*4.); vec3 fq=fract(q*4.)-0.5; float hh=h3(cell); if(hh>0.6&&length(fq)<0.22){ vec3 lc=hh>0.85?vec3(1.,0.3,0.2):hh>0.72?vec3(1.,0.85,0.3):vec3(0.4,0.7,1.); emis=lc*uTL*3.; alb=lc*0.4; } }
@@ -144,7 +153,7 @@ const U={};function u(n){return U[n]||(U[n]=gl.getUniformLocation(prog,n));}
 const cl=x=>Math.max(0,Math.min(1,x)), sm=x=>{x=cl(x);return x*x*(3-2*x);}, eo=x=>{x=cl(x);return 1-Math.pow(1-x,3);};
 const lerp=(a,b,k)=>a+(b-a)*k, V=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k);
 function back(x){ x=cl(x); const c=1.7; return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2); }
-const KIND={citrus:0,lemon:1,apple:2,ball:3};
+const KIND={citrus:0,lemon:1,apple:2,ball:3,cat:4,penguin:5};
 // default character state
 function C(o){ return Object.assign({p:[0,0,0],r:0.5,col:[1,0.55,0.1],kind:0,sq:0,yaw:0,mo:0,smile:0.6,lx:0,ly:0,bl:0,br:0,glow:0,pale:0,al:0,ar:0},o); }
 function blinkAt(t,seed){ const per=3.1+seed*0.7; const ph=(t+seed*1.3)%per; return ph<0.14?Math.sin(ph/0.14*Math.PI):0; }
@@ -159,7 +168,7 @@ function render(cam,tgt,fov,S,t){
     A.C.push(...c.p,c.r); A.K.push(...c.col,c.kind); A.P.push(c.sq,c.yaw,c.mo,c.smile); A.E.push(c.lx,c.ly,c.bl,c.br); A.X.push(c.glow,c.pale,c.al,c.ar); }
   gl.uniform4fv(u('uC'),A.C); gl.uniform4fv(u('uK'),A.K); gl.uniform4fv(u('uP'),A.P); gl.uniform4fv(u('uE'),A.E); gl.uniform4fv(u('uX'),A.X);
   gl.uniform4fv(u('uG'),S.g||[0,0,0,0]); gl.uniform1f(u('uGI'),S.gi||0); gl.uniform4fv(u('uT'),S.tree||[0,0,0,0]); gl.uniform1f(u('uTL'),S.tl||0);
-  gl.uniform4fv(u('uB'),S.basket||[0,0,0,0]); gl.uniform1f(u('uNight'),S.night||0); gl.uniform3fv(u('uWall'),S.wall||[0.55,0.3,0.2]);
+  gl.uniform4fv(u('uB'),S.basket||[0,0,0,0]); gl.uniform1f(u('uNight'),S.night||0); gl.uniform3fv(u('uWall'),S.wall||[0.55,0.3,0.2]); gl.uniform1f(u('uSnow'),S.snow||0);
   gl.drawArrays(gl.TRIANGLES,0,3); }
 const oc=document.getElementById('out').getContext('2d');
 function txtS(s,x,y,size,fill,stroke,al){ oc.save(); oc.font='900 '+size+'px Inter'; const mw=oc.measureText(s).width; if(mw>980){ size=size*980/mw; oc.font='900 '+size+'px Inter'; } oc.textAlign=al||'center'; oc.textBaseline='middle'; oc.lineJoin='round'; oc.lineWidth=size*0.16; oc.strokeStyle=stroke||'#000'; oc.strokeText(s,x,y); oc.fillStyle=fill||'#fff'; oc.fillText(s,x,y); oc.restore(); }
