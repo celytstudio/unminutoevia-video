@@ -1,5 +1,12 @@
 # !!! VOCE NUOVA DAL 15/12 (slot 15:00 in poi) !!!
 
+## FORMATO SATISFYING (palline negli anelli, dal 27/12, richiesta utente con video di riferimento @husshuss.satisfying: "fammi dei video così rilassanti che vanno in questo periodo")
+- Simulazione fisica: src/satisfying/sim.py (seed come argomento; env HP=hit per rompere ogni anello, es. HP=60,270,750,3500; cap palline per fase [6,25,70,MAXB=160]; gravità 650; si moltiplica sugli urti interni) -> sim.json + events.json.
+- Pagina: src/satisfying/page_tpl.html (sostituisci /*SIM*/ con sim.json e /*TITLE*/ con {"l1","l2"}): sfondo nero, anelli dorati luminosi che ruotano con un varco, palline colorate luminose con scie, frammenti d'oro + flash + tremolio quando un anello si rompe, contatori PALLINE / ANELLI, marchio CeL. Renderer = copia di un .js storie con nome html/prefisso/T cambiati (render veloce, ~80 s per processo).
+- Suoni: src/satisfying/sound.py: campana a ogni rimbalzo (max 1 ogni 0,105 s) che suona in sequenza una melodia LIBERA DA DIRITTI (Inno alla gioia; altre possibili: Fra Martino, Jingle Bells, Per Elisa, Il lago dei cigni), vetro + boom alla rottura, riverbero. Niente voce.
+- Video 1: video/satisfying/anelli_1.mp4 "1 pallina, 4 anelli... riusciranno a scappare?" USCITO 27/12 15:00 su IG (DhdGi-ag3Eh) + YT (ObVvc-o-9-E); TikTok rifiutato (account non accetta post).
+- Varianti possibili: spirale, quadrati/esagoni che ruotano, più palline di colori diversi che "gareggiano", colori/melodie diverse, sfide ("quante palline escono?", "quale colore vince?").
+
 ## !!! DAL 25/12: NUOVO FORMATO "STORIE 3D DI TENDENZA" (richiesta utente 24/12: "cambia proprio stile... non deve essere sulle curiosità, deve essere un video di tendenza... gratis, sempre 3 al giorno") !!!
 Tendenze verificate il 24/12 (vidIQ outlier search): storie IA di FRUTTA antropomorfa in 3D stile Pixar con dramma/colpo di scena e "PARTE 1/2" (fino a 1-3M views, in IT @frutta.storyy 1,4M); animali IA che fanno cose umane assurde/slapstick (gatti 9,7M); storie IA di animali che si salvano a vicenda con musica emozionante (11M).
 Tutto GRATIS: niente vidiq_generate_video (costa 72-158 crediti), niente Canva AI (quota design esaurita, le immagini non si scaricano: rete bloccata). Si usa il MOTORE NOSTRO:
