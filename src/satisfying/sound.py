@@ -1,9 +1,11 @@
 import json, numpy as np, wave, random
 random.seed(3)
-SR=44100; T=48.4; N=int(SR*T); out=np.zeros(N)
+import os
+SR=44100; T=float(os.environ.get('DUR','48.4')); N=int(SR*T); out=np.zeros(N)
 ev=json.load(open('events.json'))
 # Inno alla gioia (Beethoven, pubblico dominio), in Do maggiore
-mel="E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4 D4 D4 E4 C4 D4 E4 F4 E4 C4 D4 E4 F4 E4 D4 C4 D4 G3".split()
+import os
+mel=os.environ.get("MEL","E4 E4 E4 E4 E4 E4 E4 G4 C4 D4 E4 F4 F4 F4 F4 F4 E4 E4 E4 E4 D4 D4 E4 D4 G4 E4 E4 E4 E4 E4 E4 E4 G4 C4 D4 E4 F4 F4 F4 F4 F4 E4 E4 E4 G4 G4 F4 D4 C4").split()
 names={'C':0,'D':2,'E':4,'F':5,'G':7,'A':9,'B':11}
 def freq(n): return 440*2**((names[n[0]]+12*(int(n[1])+1)-69)/12)
 def bell(f,amp,dur=1.6):
