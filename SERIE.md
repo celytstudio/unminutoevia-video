@@ -230,3 +230,11 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 - Motore gratuito proprio: src/storie_blocchi/engine.js (WebGL2 a blocchi, ombre, facce disegnate) + story.js (shot, sottotitoli parola per parola).
 - Voce: Speko azure it-IT-Luca (MAI-Voice-2.1); musica numpy (music.py).
 - Video 1 «Le bugie ti rimpiccioliscono»: video/storie_cel/bugie_1.mp4 (57.6 s)
+- **FORMATO FISSO dal 28/12** (utente: "mi piacciono, da ora creali così e caricali"): tutti e 3 gli slot giornalieri = storie a blocchi.
+- Come si fa una nuova storia:
+  1. Scrivi il copione (regola assurda "Nella mia città…", narratore bambino ingenuo, gag visive, finale a sorpresa, chiusura "Segui CeL per la seconda parte!"), family-friendly, 50-70 s.
+  2. Speko audio_synthesize: voice it-IT-Luca:MAI-Voice-2.1, model MAI-Voice-2.1, allowedProviders tts ["azure"]. Poi `silenceremove=stop_periods=-1:stop_duration=0.35:stop_threshold=-42dB` → v.wav.
+  3. `silencedetect=n=-40dB:d=0.18` → intervalli parlati → array SEG [inizio, fine, testo] in story.js (le parole vengono distribuite da sole).
+  4. In story.js: set (street/kitchen/classroom o nuovi), cast (C(BASE,{...})), SHOTS [t0,t1,fn] con camera cam(...); talkM per la bocca, shrink/puff per gli effetti; KEY = parole colorate; titolo-gancio nei primi 3.8 s di overlay().
+  5. Stills: `node rend.js '[t1,t2,...]'` → st_t.jpg, controlla (camera mai dentro case/muri, facce visibili). Render: 4 processi START/NF/OUT/TAG in un unico run_in_background. TOTAL=durata voce+1 s.
+  6. music.py (cambia accordi/bpm e i tempi dei "puff"), mix voce 1.0 + musica 0.22, mux, QA contact sheet, commit, pubblica.
