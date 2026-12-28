@@ -225,3 +225,8 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 ### Satisfying – Video 3 «4 COLORI: QUALE VINCE?»
 - File: video/satisfying/colori4_1.mp4 (45.5 s, 4 squadre, 5 anelli argentati, melodia "Fra Martino", vincono i GIALLI)
 - Autopubblicazione 28/12 11:00
+
+## FORMATO STORIE A BLOCCHI (stile "Nella mia città…", ispirato a @armandostories) – dal 28/12
+- Motore gratuito proprio: src/storie_blocchi/engine.js (WebGL2 a blocchi, ombre, facce disegnate) + story.js (shot, sottotitoli parola per parola).
+- Voce: Speko azure it-IT-Luca (MAI-Voice-2.1); musica numpy (music.py).
+- Video 1 «Le bugie ti rimpiccioliscono»: video/storie_cel/bugie_1.mp4 (57.6 s)
