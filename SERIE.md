@@ -224,7 +224,7 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 
 ### Satisfying – Video 3 «4 COLORI: QUALE VINCE?»
 - File: video/satisfying/colori4_1.mp4 (45.5 s, 4 squadre, 5 anelli argentati, melodia "Fra Martino", vincono i GIALLI)
-- Autopubblicazione 28/12 11:00
+- Autopubblicazione 28/12 11:00 — YouTube: https://www.youtube.com/watch?v=7w1lDCA_6BI · Instagram: https://www.instagram.com/reel/DhfPm3tFgz8/ (TikTok rifiutato)
 
 ## FORMATO STORIE A BLOCCHI (stile "Nella mia città…", ispirato a @armandostories) – dal 28/12
 - Motore gratuito proprio: src/storie_blocchi/engine.js (WebGL2 a blocchi, ombre, facce disegnate) + story.js (shot, sottotitoli parola per parola).
