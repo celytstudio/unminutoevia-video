@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<canvas id="out" width="1080" height="1920"></canvas>
+<script>
+const SIM=/*SIM*/;
+const TITLE=/*TITLE*/;
+const oc=document.getElementById('out').getContext('2d');
+const CX=540, CY=1000, G=650;
+const F=SIM.frames;
+const sprites={};
+function sprite(h){ h=Math.round(h/10)*10%360; if(sprites[h]) return sprites[h]; const c=document.createElement('canvas'); c.width=c.height=64; const g=c.getContext('2d');
+  const rg=g.createRadialGradient(32,32,0,32,32,32); rg.addColorStop(0,`hsla(${h},100%,75%,0.9)`); rg.addColorStop(0.35,`hsla(${h},100%,60%,0.35)`); rg.addColorStop(1,`hsla(${h},100%,50%,0)`); g.fillStyle=rg; g.fillRect(0,0,64,64);
+  const rb=g.createRadialGradient(28,28,1,32,32,12); rb.addColorStop(0,'#fff'); rb.addColorStop(0.3,`hsl(${h},100%,70%)`); rb.addColorStop(1,`hsl(${h},90%,45%)`); g.fillStyle=rb; g.beginPath(); g.arc(32,32,11,0,6.283); g.fill();
+  sprites[h]=c; return c; }
+function txt(s,x,y,size,fill){ oc.save(); oc.font='900 '+size+'px Inter'; oc.textAlign='center'; oc.textBaseline='middle'; oc.lineJoin='round'; oc.lineWidth=size*0.16; oc.strokeStyle='#000'; oc.strokeText(s,x,y); oc.fillStyle=fill; oc.fillText(s,x,y); oc.restore(); }
+function ring(R,ang,gap,alpha){ oc.save(); oc.globalAlpha=alpha; oc.lineCap='round';
+  const a0=ang+gap/2, a1=ang+2*Math.PI-gap/2;
+  oc.shadowColor='rgba(140,200,255,0.6)'; oc.shadowBlur=24; oc.strokeStyle='#5a7090'; oc.lineWidth=22; oc.beginPath(); oc.arc(CX,CY,R,a0,a1); oc.stroke(); oc.shadowBlur=0;
+  const gr=oc.createLinearGradient(CX-R,CY-R,CX+R,CY+R); gr.addColorStop(0,'#ffffff'); gr.addColorStop(0.3,'#cfe8ff'); gr.addColorStop(0.6,'#8aa8c8'); gr.addColorStop(1,'#f0f8ff');
+  oc.strokeStyle=gr; oc.lineWidth=16; oc.beginPath(); oc.arc(CX,CY,R,a0,a1); oc.stroke();
+  oc.strokeStyle='rgba(255,255,230,0.75)'; oc.lineWidth=4; oc.beginPath(); oc.arc(CX,CY,R-4,a0,a1); oc.stroke(); oc.restore(); }
+window.draw=function(t){
+  const fi=Math.min(F.length-1,Math.max(0,Math.round(t*30))); const fr=F[fi];
+  let shake=0; SIM.rings.forEach(r=>{ if(r.broken!==null){ const d=t-r.broken; if(d>0&&d<0.35) shake=Math.max(shake,(1-d/0.35)*14); } });
+  oc.setTransform(1,0,0,1,(Math.sin(t*90)*shake),(Math.cos(t*77)*shake));
+  oc.fillStyle='#000'; oc.fillRect(-30,-30,1140,1980);
+  const vg=oc.createRadialGradient(CX,CY,100,CX,CY,1100); vg.addColorStop(0,'rgba(40,30,80,0.35)'); vg.addColorStop(1,'rgba(0,0,0,0)'); oc.fillStyle=vg; oc.fillRect(0,0,1080,1920);
+  SIM.rings.forEach((r,k)=>{ const st=fr.r[k]; if(st[1]) ring(r.R,st[0],r.gap,1); });
+  // shards
+  oc.save(); SIM.shards.forEach(s=>{ const d=t-s[4]; if(d<0||d>1.6) return; const x=s[0]+s[2]*d, y=s[1]+s[3]*d+0.5*G*d*d; oc.globalAlpha=1-d/1.6; oc.fillStyle=(s[5]%2)?'#cfe8ff':'#ffffff'; oc.save(); oc.translate(x,y); oc.rotate(d*8+s[0]); oc.fillRect(-9,-3,18,6); oc.restore(); }); oc.restore();
+  // trails
+  const prev=[fi-1,fi-2,fi-3].map(i=>{ const m=new Map(); if(i>=0) F[i].b.forEach(b=>m.set(b[2],b)); return m; });
+  oc.globalCompositeOperation='lighter';
+  fr.b.forEach(b=>{ const h=[0,212,135,50][b[3]]+((b[2]*7)%14)-7; const sp=sprite(h); prev.forEach((m,j)=>{ const q=m.get(b[2]); if(q){ oc.globalAlpha=0.28-j*0.08; oc.drawImage(sp,q[0]-20,q[1]-20,40,40); } }); oc.globalAlpha=1; oc.drawImage(sp,b[0]-32,b[1]-32,64,64); });
+  oc.globalCompositeOperation='source-over'; oc.globalAlpha=1;
+  SIM.rings.forEach(r=>{ if(r.broken!==null){ const d=t-r.broken; if(d>0&&d<0.25){ oc.fillStyle='rgba(255,240,200,'+(0.5*(1-d/0.25))+')'; oc.fillRect(0,0,1080,1920); } } });
+  oc.setTransform(1,0,0,1,0,0);
+  txt(TITLE.l1,540,250,74,'#FFD21A'); if(TITLE.l2) txt(TITLE.l2,540,340,46,'#FFFFFF');
+  const pop=1+0.15*Math.max(0,1-((t*30)%3)/3)*0; txt('ROSSI '+fr.t[0],300,1580,56,'#FF4D4D'); txt('BLU '+fr.t[1],780,1580,56,'#4DA6FF'); txt('VERDI '+fr.t[2],300,1660,56,'#4DFF88'); txt('GIALLI '+fr.t[3],780,1660,56,'#FFD21A');
+  const left=SIM.rings.filter(r=>r.broken===null||r.broken>t).length; txt('ANELLI: '+left,540,1740,40,'#FFFFFF');
+  const lb=SIM.rings[SIM.rings.length-1].broken; if(lb!==null&&t>lb+0.4){ const W=SIM.winner; const a=Math.min(1,(t-lb-0.4)/0.3); oc.save(); oc.globalAlpha=a; txt(W.text,540,1840,66,W.col); oc.restore(); }
+  txt('CeL',1010,80,46,'#FFD21A');
+  return document.getElementById('out').toDataURL('image/jpeg',0.92);
+};
+document.fonts.load('900 40px Inter').then(()=>{window.ready=true;});
+</script></body></html>

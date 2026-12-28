@@ -221,3 +221,7 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 - 01/12 altalena p1 (V3, anim42, nuovo modello): avvio 18:15, render 1566s, pronto ~18:47.
 - 02/12 altalena p2 (V3, anim43): avvio 10:20, render 1181s, pronto ~10:43.
 - 02/12 altalena p3 (V3, anim44): avvio 14:20, render 1473s, pronto ~14:48.
+
+### Satisfying – Video 3 «4 COLORI: QUALE VINCE?»
+- File: video/satisfying/colori4_1.mp4 (45.5 s, 4 squadre, 5 anelli argentati, melodia "Fra Martino", vincono i GIALLI)
+- Autopubblicazione 28/12 11:00
