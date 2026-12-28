@@ -229,7 +229,7 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 ## FORMATO STORIE A BLOCCHI (stile "Nella mia città…", ispirato a @armandostories) – dal 28/12
 - Motore gratuito proprio: src/storie_blocchi/engine.js (WebGL2 a blocchi, ombre, facce disegnate) + story.js (shot, sottotitoli parola per parola).
 - Voce: Speko azure it-IT-Luca (MAI-Voice-2.1); musica numpy (music.py).
-- Video 1 «Le bugie ti rimpiccioliscono»: video/storie_cel/bugie_1.mp4 (57.6 s)
+- Video 1 «Le bugie ti rimpiccioliscono»: video/storie_cel/bugie_1.mp4 (57.6 s) — uscito 28/12 15:00: YouTube https://www.youtube.com/watch?v=cljApT7Jj1k · Instagram https://www.instagram.com/reel/DhfrTM3BRHe/ (TikTok rifiutato)
 - **FORMATO FISSO dal 28/12** (utente: "mi piacciono, da ora creali così e caricali"): tutti e 3 gli slot giornalieri = storie a blocchi.
 - Come si fa una nuova storia:
   1. Scrivi il copione (regola assurda "Nella mia città…", narratore bambino ingenuo, gag visive, finale a sorpresa, chiusura "Segui CeL per la seconda parte!"), family-friendly, 50-70 s.
