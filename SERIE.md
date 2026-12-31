@@ -264,3 +264,4 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 - Colori vivaci e solari, cielo azzurro (#3aa0ff→#c8ecff), case pastello (lilla/azzurro/giallo/verde), teste GRANDI (headS predefinito 1.38), facce cartoon nuove (faceTex v3: occhioni marroni con riflessi, sopracciglia spesse, naso, lentiggini), bordi arrotondati finti (normali smussate nello shader), meno vignetta/grana/sfocatura, sottotitoli GRANDI in MAIUSCOLO 1-2 parole, bianchi con parola chiave azzurra a gradiente e ombra 3D.
 - Base: src/storie_blocchi/s10_porta3/ (engine.js aggiornato + post.js aggiornato). ATTENZIONE nomi globali già usati in engine.js: N, P, U, PR, PS, PK (non ridefinirli).
 - 31/12: gli slot delle 15:00 e 19:00 sono saltati (richiesta di approvazione rimasta in attesa). Video 10 «La porta in più – Parte 3» pubblicato appena pronto la sera del 31/12.
+- porta_3 (31/12 ~20:50, stile v3): TT 7725541118267477281, YT AB7REFdDemY, IG Dhn5sTQwQ_6
