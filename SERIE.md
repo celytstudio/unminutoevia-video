@@ -275,3 +275,4 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 - Facce e sottotitoli restano v3 (teste grandi, occhioni, MAIUSCOLO 1-2 parole).
 - Storia 11 «L'orologio della piazza»: storia unica (non serie), 125 s.
 - 01/01 04:38 utente: personaggi "più tondi e meno quadrati" → engine.js: mesh box arrotondata (r=0.26) per tutte le parti dei personaggi (character() imposta RND=1). Da usare sempre.
+- orologio_1 (01/01 11:00, stile v4; uscito nella versione con personaggi ancora squadrati perché la sostituzione col file arrotondato è stata interrotta due volte): TT 7725777171670781223, YT xWNvbe7t9sM, IG DhpioQIQX30. La versione arrotondata è in video/storie_cel/orologio_1.mp4 (non pubblicata).
