@@ -265,3 +265,12 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 - Base: src/storie_blocchi/s10_porta3/ (engine.js aggiornato + post.js aggiornato). ATTENZIONE nomi globali già usati in engine.js: N, P, U, PR, PS, PK (non ridefinirli).
 - 31/12: gli slot delle 15:00 e 19:00 sono saltati (richiesta di approvazione rimasta in attesa). Video 10 «La porta in più – Parte 3» pubblicato appena pronto la sera del 31/12.
 - porta_3 (31/12 ~20:50, stile v3): TT 7725541118267477281, YT AB7REFdDemY, IG Dhn5sTQwQ_6
+
+## STILE V4 CINEMATICO (dal 01/01/2027 03:49, utente: "rendilo con colori più realistico aggiungi ombre colori cinematici")
+- Base: src/storie_blocchi/s11_orologio/ (engine.js + post.js + sets.js v4). USARE QUESTA BASE per tutti i prossimi video.
+- Luce in spazio lineare, sole/luna con colore (cam.sunC, sunI, amb, sun), ombre portate forti con PCF, AO vicino al pavimento, tonemapping ACES, split-tone (ombre teal, luci calde), saturazione ridotta; cam.desat per scene "congelate".
+- Post: vignetta 0.5, grana leggera 0.035, bande nere cinema 96px (CeL a y=118), bloom 0.16, flash bianco (cm.flash).
+- Colori set realistici: case beige/mattone/salvia, tetti cotto scuro, erba spenta; pavimento ciottoli pat 5, mattoni pat 6.
+- Preset luce in story11.js: NIGHT (luna blu + lampioni caldi), FROZ, INSIDE (lanterne), MORN (mattina dorata).
+- Facce e sottotitoli restano v3 (teste grandi, occhioni, MAIUSCOLO 1-2 parole).
+- Storia 11 «L'orologio della piazza»: storia unica (non serie), 125 s.
