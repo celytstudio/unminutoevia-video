@@ -278,3 +278,4 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 - orologio_1 (01/01 11:00, stile v4; uscito nella versione con personaggi ancora squadrati perché la sostituzione col file arrotondato è stata interrotta due volte): TT 7725777171670781223, YT xWNvbe7t9sM, IG DhpioQIQX30. La versione arrotondata è in video/storie_cel/orologio_1.mp4 (non pubblicata).
 - s12_ombra: engine con flag SO (personaggi solo-ombra: SO=1 → disegnati solo nella shadow map). Base più recente.
 - ombra_1 (01/01 ~14:20, slot 15 uscito 40 min in anticipo per errore, v4 + tondi): TT 7725828446852533543, YT ePYDqbinJ4g, IG Dhp5Xc2ilV3
+- ombra_2 (01/01 19:00, v4 + tondi): TT 7725901600291638567, YT sfIzIdopTBg, IG DhqZoxUgWUi
