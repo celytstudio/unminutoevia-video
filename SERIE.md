@@ -274,3 +274,4 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 - Preset luce in story11.js: NIGHT (luna blu + lampioni caldi), FROZ, INSIDE (lanterne), MORN (mattina dorata).
 - Facce e sottotitoli restano v3 (teste grandi, occhioni, MAIUSCOLO 1-2 parole).
 - Storia 11 «L'orologio della piazza»: storia unica (non serie), 125 s.
+- 01/01 04:38 utente: personaggi "più tondi e meno quadrati" → engine.js: mesh box arrotondata (r=0.26) per tutte le parti dei personaggi (character() imposta RND=1). Da usare sempre.

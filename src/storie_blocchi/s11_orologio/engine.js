@@ -33,6 +33,12 @@ const faces=[[0,0,1],[0,0,-1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]];
 for(const n of faces){const a=n[0]?[0,1,0]:[1,0,0]; let b=cross(n,a); let ax=n[1]?[1,0,0]:(n[0]?[0,0,-n[0]]:[n[2],0,0]); let ay=n[1]?[0,0,-n[1]]:[0,1,0];
  const cs=[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]];
  for(const [u,v] of cs){P.push(n[0]*.5+ax[0]*u*.5+ay[0]*v*.5, n[1]*.5+ax[1]*u*.5+ay[1]*v*.5, n[2]*.5+ax[2]*u*.5+ay[2]*v*.5); N.push(...n); U.push((u+1)/2,1-(v+1)/2);} }
+// ---- rounded box mesh (personaggi tondi) ----
+const RC0=P.length/3;{const gs=[-1,-0.88,-0.7,-0.45,0,0.45,0.7,0.88,1];const r=0.26;
+ for(const n of faces){let ax=n[1]?[1,0,0]:(n[0]?[0,0,-n[0]]:[n[2],0,0]); let ay=n[1]?[0,0,-n[1]]:[0,1,0];
+  const V=(u,v)=>{const q=[0,1,2].map(i=>n[i]*.5+ax[i]*u*.5+ay[i]*v*.5);const c=q.map(x=>Math.max(-(0.5-r),Math.min(0.5-r,x)));let d=q.map((x,i)=>x-c[i]);let L=Math.hypot(...d);const nn=L>1e-6?d.map(x=>x/L):n;return [c.map((x,i)=>x+nn[i]*r),nn,[(u+1)/2,1-(v+1)/2]];};
+  for(let i=0;i<8;i++)for(let j=0;j<8;j++){const u0=gs[i],u1=gs[i+1],v0=gs[j],v1=gs[j+1];for(const [u,v] of [[u0,v0],[u1,v0],[u1,v1],[u0,v0],[u1,v1],[u0,v1]]){const [pp,nn,uv]=V(u,v);P.push(...pp);N.push(...nn);U.push(...uv);}}}}
+const RCN=P.length/3-RC0;let RND=0;
 function buf(data,loc,sz){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,sz,gl.FLOAT,false,0,0);}
 const vao=gl.createVertexArray();gl.bindVertexArray(vao);buf(P,0,3);buf(N,1,3);buf(U,2,2);
 
@@ -45,7 +51,7 @@ out vec3 vW,vN,vLN,vLP;out vec2 vU;out vec4 vSh;
 void main(){vec4 w=uM*vec4(aP,1.);vW=w.xyz;vN=normalize(mat3(uM)*(aN/uS));vLN=aN;vLP=aP;vU=aU;vSh=uL*w;gl_Position=uVP*w;}`;
 const FS=`#version 300 es
 precision highp float;precision highp sampler2DShadow;
-in vec3 vW,vN,vLN,vLP;in vec2 vU;in vec4 vSh;uniform vec3 uC,uS,uSun,uC2;uniform int uTexOn,uPat;uniform sampler2D uTex;uniform sampler2DShadow uSM;uniform float uEm,uEdge,uAmb,uSunI,uGr,uDs;uniform vec3 uSunC;uniform mat4 uM;
+in vec3 vW,vN,vLN,vLP;in vec2 vU;in vec4 vSh;uniform vec3 uC,uS,uSun,uC2;uniform int uTexOn,uPat,uRd;uniform sampler2D uTex;uniform sampler2DShadow uSM;uniform float uEm,uEdge,uAmb,uSunI,uGr,uDs;uniform vec3 uSunC;uniform mat4 uM;
 out vec4 o;
 void main(){vec3 c=uC;
  if(uPat==1){vec2 g=floor(vW.xz/uC2.x);if(mod(g.x+g.y,2.)>.5)c=vec3(uC2.y,uC2.z,1.)*0.+c*0.78+vec3(.0,.05,.12);}
@@ -59,7 +65,7 @@ void main(){vec3 c=uC;
  vec2 d=(0.5-abs(q))*sz;float e=min(d.x,d.y);float edge=smoothstep(0.,uEdge,e);
  vec3 ax,ay;if(a.z>.5){ax=vec3(1,0,0);ay=vec3(0,1,0);}else if(a.x>.5){ax=vec3(0,0,1);ay=vec3(0,1,0);}else{ax=vec3(1,0,0);ay=vec3(0,0,1);}
  float R=min(0.11,0.28*min(sz.x,sz.y));vec3 ln=vLN;if(d.x<R)ln+=ax*sign(q.x)*pow(1.-d.x/R,1.5)*1.2;if(d.y<R)ln+=ay*sign(q.y)*pow(1.-d.y/R,1.5)*1.2;
- vec3 n=normalize(mat3(uM)*(normalize(ln)/uS));vec3 sp=vSh.xyz/vSh.w*.5+.5;float sh=1.;
+ vec3 n=normalize(mat3(uM)*(normalize(ln)/uS));if(uRd==1){n=normalize(vN);edge=1.;}vec3 sp=vSh.xyz/vSh.w*.5+.5;float sh=1.;
  if(sp.x>0.&&sp.x<1.&&sp.y>0.&&sp.y<1.){sh=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)sh+=texture(uSM,vec3(sp.xy+vec2(i,j)*1.6/2048.,sp.z-0.0012));sh/=9.;}
  vec3 cl=pow(c,vec3(2.2));float nd=max(dot(n,uSun),0.);
  vec3 skyA=vec3(0.34,0.42,0.58),gndA=vec3(0.30,0.25,0.20);vec3 amb=mix(gndA,skyA,n.y*.5+.5)*uAmb;
@@ -93,7 +99,7 @@ function canvasTex(key,w,h,fn){if(texCache[key])return texCache[key];const c=doc
 
 // ---- draw list ----
 let DL=[];
-function box(M,sx,sy,sz,col,o={}){DL.push({M:M4.mul(M,M4.S(sx,sy,sz)),S:[sx,sy,sz],C:typeof col==='string'?hex(col):col,tex:o.tex||null,pat:o.pat||0,C2:o.C2||[1,0,0],em:o.em||0,edge:o.edge??0.05,ns:o.ns});}
+function box(M,sx,sy,sz,col,o={}){DL.push({M:M4.mul(M,M4.S(sx,sy,sz)),S:[sx,sy,sz],C:typeof col==='string'?hex(col):col,tex:o.tex||null,pat:o.pat||0,C2:o.C2||[1,0,0],em:o.em||0,edge:o.edge??0.05,ns:o.ns,rd:o.rd??RND});}
 // box at position (center) with optional rotation
 function B(x,y,z,sx,sy,sz,col,o={}){let M=M4.T(x,y,z);if(o.ry)M=M4.mul(M,M4.Ry(o.ry));if(o.rz)M=M4.mul(M,M4.Rz(o.rz));if(o.rx)M=M4.mul(M,M4.Rx(o.rx));box(o.P?M4.mul(o.P,M):M,sx,sy,sz,col,o);}
 
@@ -105,7 +111,7 @@ function render(cam,sky,sunTarget){
  // shadow pass
  gl.bindFramebuffer(gl.FRAMEBUFFER,smF);gl.viewport(0,0,SMS,SMS);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(PS.p);gl.uniformMatrix4fv(PS.u.uL,false,L);
  gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(2,4);
- for(const d of DL){if(d.ns)continue;gl.uniformMatrix4fv(PS.u.uM,false,d.M);gl.drawArrays(gl.TRIANGLES,0,36);}
+ for(const d of DL){if(d.ns)continue;gl.uniformMatrix4fv(PS.u.uM,false,d.M);if(d.rd)gl.drawArrays(gl.TRIANGLES,RC0,RCN);else gl.drawArrays(gl.TRIANGLES,0,36);}
  gl.disable(gl.POLYGON_OFFSET_FILL);
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.disable(gl.DEPTH_TEST);gl.useProgram(PK.p);gl.uniform3fv(PK.u.uA,hex(sky?sky[0]:'#4d7bb0'));gl.uniform3fv(PK.u.uB,hex(sky?sky[1]:'#e9c9a0'));gl.drawArrays(gl.TRIANGLES,0,6);gl.enable(gl.DEPTH_TEST);
@@ -113,7 +119,7 @@ function render(cam,sky,sunTarget){
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,smT);gl.uniform1i(PR.u.uSM,1);gl.uniform1i(PR.u.uTex,0);gl.activeTexture(gl.TEXTURE0);if(!window.DUMMYT){window.DUMMYT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,DUMMYT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));}gl.bindTexture(gl.TEXTURE_2D,DUMMYT);
  for(const d of DL){gl.uniformMatrix4fv(PR.u.uM,false,d.M);gl.uniform3fv(PR.u.uS,d.S);gl.uniform3fv(PR.u.uC,d.C);gl.uniform3fv(PR.u.uC2,d.C2);gl.uniform1i(PR.u.uPat,d.pat);gl.uniform1f(PR.u.uEm,d.em);gl.uniform1f(PR.u.uEdge,d.edge);
   if(d.tex){gl.bindTexture(gl.TEXTURE_2D,d.tex);gl.uniform1i(PR.u.uTexOn,1);}else{gl.bindTexture(gl.TEXTURE_2D,DUMMYT);gl.uniform1i(PR.u.uTexOn,0);}
-  gl.drawArrays(gl.TRIANGLES,0,36);}
+  gl.uniform1i(PR.u.uRd,d.rd?1:0);if(d.rd)gl.drawArrays(gl.TRIANGLES,RC0,RCN);else gl.drawArrays(gl.TRIANGLES,0,36);}
 }
 
 // ---- faces ----
@@ -153,7 +159,8 @@ function faceTex(f){const key=JSON.stringify(f);return canvasTex(key,256,256,(c,
 
 // ---- character ----
 // c:{x,y,z,ry,sc,skin,shirt,pants,shoes,hair,hairStyle,eye,face(t)->{e,m},pose(t)->{la,ra,ll,rl,lz,rz,hy,hx,bob},extra}
-function character(c,t){
+function character(c,t){const _r=RND;RND=1;character0(c,t);RND=_r;}
+function character0(c,t){
  const po=c.pose?c.pose(t):{};const sc=c.sc||1;
  let R=M4.mul(M4.T(c.x,(c.y||0)+(po.bob||0)*sc,c.z),M4.mul(M4.Ry(c.ry||0),M4.mul(M4.Rx(c.rx||0),M4.S(sc,sc,sc))));
  const skin=c.skin||'#f3d3b0';
