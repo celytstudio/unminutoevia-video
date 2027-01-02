@@ -287,3 +287,8 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 - Quasi tutti i video = STORIA UNICA e COMPLETA (inizio, mistero, colpo di scena finale), circa 2 minuti pieni: copione 1800-1900 caratteri (gli ultimi erano troppo corti, ~1:30).
 - Serie a più parti: MASSIMO 1-2 a settimana in totale (contare le "Parte N" uscite da lunedì). Nelle storie uniche NON dire "per la parte 2/3" nel finale: solo "Segui. C. E. L.".
 - Settimana corrente (dal 28/12): già uscite molte parti (porta 2-3, ombra 2, orologio 2, libro 2) → niente nuove parti fino a lunedì 04/01. Serie aperte da chiudere più avanti (una alla volta, entro il limite): orologio (parte 3), libro blu (parte 3), ombra (parte 3).
+
+## FINALE "SEGUI C E L" PIÙ VELOCE (02/01/2027 19:15, utente: "CEL alla fine dillo un po' più veloce meno pause")
+- USARE il file già pronto assets/finale_segui_cel_veloce.wav (44.1 kHz mono, 3.0 s): Segui 0.00, C 0.90, E 1.79, L 2.57, fine 3.0 (pause ~0.3-0.5 s invece di ~1.2 s).
+- Audio finale = main.wav + 0.5 s silenzio + questo file. Tempi label: offset = durata main + 0.5 → SEGUI +0.0, C +0.9, C E +1.79, C E L +2.57; TOTAL ≈ offset + 4.0.
+- Se serve rigenerarlo: testo "Segui. Ci. E. Elle.", instructions "Leggi in italiano con tono caldo ed energico. Dopo 'Segui' una piccola pausa, poi le tre lettere ben separate ma con pause brevi, circa mezzo secondo tra una e l'altra. Tutto in circa tre secondi." (NON "Segui C, E, L!": diventa "seguici").
