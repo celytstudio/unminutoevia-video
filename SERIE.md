@@ -282,3 +282,8 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 - libro_1 (02/01 11:00, v4 + tondi): TT 7726148261987224854, YT din8QirYcCU, IG DhsHWB9SjUz
 - orologio_2 (02/01 15:00, v4 + tondi): TT 7726209777822485793, YT VkZCp4C0ZWk, IG DhsiyM9SS6z
 - libro_2 (02/01 19:00, v4 + tondi): TT 7726271727805762849, YT eaNDdHorsV4, IG Dhs-b8HsHj3
+
+## REGOLA STORIE (02/01/2027 19:13, utente: "da ora fammi poche parti 2 ovvero tanti video unica storia di circa 2 minuti una a settimana massimo 2 con più parti")
+- Quasi tutti i video = STORIA UNICA e COMPLETA (inizio, mistero, colpo di scena finale), circa 2 minuti pieni: copione 1800-1900 caratteri (gli ultimi erano troppo corti, ~1:30).
+- Serie a più parti: MASSIMO 1-2 a settimana in totale (contare le "Parte N" uscite da lunedì). Nelle storie uniche NON dire "per la parte 2/3" nel finale: solo "Segui. C. E. L.".
+- Settimana corrente (dal 28/12): già uscite molte parti (porta 2-3, ombra 2, orologio 2, libro 2) → niente nuove parti fino a lunedì 04/01. Serie aperte da chiudere più avanti (una alla volta, entro il limite): orologio (parte 3), libro blu (parte 3), ombra (parte 3).
