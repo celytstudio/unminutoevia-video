@@ -281,3 +281,4 @@ L'utente vuole il video PRONTO all'orario dello slot, quindi si inizia prima.
 - ombra_2 (01/01 19:00, v4 + tondi): TT 7725901600291638567, YT sfIzIdopTBg, IG DhqZoxUgWUi
 - libro_1 (02/01 11:00, v4 + tondi): TT 7726148261987224854, YT din8QirYcCU, IG DhsHWB9SjUz
 - orologio_2 (02/01 15:00, v4 + tondi): TT 7726209777822485793, YT VkZCp4C0ZWk, IG DhsiyM9SS6z
+- libro_2 (02/01 19:00, v4 + tondi): TT 7726271727805762849, YT eaNDdHorsV4, IG Dhs-b8HsHj3
